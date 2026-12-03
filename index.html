@@ -14,7 +14,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <style>
-      :root { --color-neon: 0 255 204; }
+      :root {
+        --color-neon: 0 255 204;
+        --mx: 50%;
+        --my: 50%;
+      }
     </style>
 
     <script>
@@ -31,24 +35,24 @@
             },
             animation: {
               'spin-slow': 'spin 12s linear infinite',
-              'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+              'pulse-glow': 'pulseGlow 2.4s ease-in-out infinite',
               'scan-laser': 'scanLaser 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
               'glitch-red': 'glitchRed 0.3s ease-in-out infinite alternate',
-              'fade-in': 'fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'fade-in': 'fadeIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards',
             },
             keyframes: {
               pulseGlow: {
-                '0%, 100%': { opacity: '0.4', filter: 'drop-shadow(0 0 15px rgba(var(--color-neon),0.4))' },
-                '50%': { opacity: '0.9', filter: 'drop-shadow(0 0 30px rgba(var(--color-neon),0.8))' },
+                '0%, 100%': { opacity: '0.35', filter: 'drop-shadow(0 0 15px rgba(var(--color-neon),0.35))' },
+                '50%': { opacity: '0.85', filter: 'drop-shadow(0 0 28px rgba(var(--color-neon),0.75))' },
               },
               scanLaser: { '0%': { top: '-5%' }, '50%': { top: '100%' }, '100%': { top: '-5%' } },
               glitchRed: {
-                '0%': { backgroundColor: 'rgba(255, 0, 60, 0.2)', transform: 'translate(2px, 1px)' },
-                '50%': { backgroundColor: 'rgba(255, 0, 60, 0.5)', transform: 'translate(-2px, -2px)' },
-                '100%': { backgroundColor: 'rgba(255, 0, 60, 0.8)', transform: 'translate(1px, 2px)' }
+                '0%': { backgroundColor: 'rgba(255, 0, 60, 0.18)', transform: 'translate(2px, 1px)' },
+                '50%': { backgroundColor: 'rgba(255, 0, 60, 0.42)', transform: 'translate(-2px, -2px)' },
+                '100%': { backgroundColor: 'rgba(255, 0, 60, 0.65)', transform: 'translate(1px, 2px)' }
               },
               fadeIn: {
-                '0%': { opacity: '0', transform: 'translateY(12px) scale(0.98)' },
+                '0%': { opacity: '0', transform: 'translateY(14px) scale(0.985)' },
                 '100%': { opacity: '1', transform: 'translateY(0) scale(1)' }
               }
             }
@@ -61,37 +65,110 @@
       body {
         -webkit-user-select: none; user-select: none;
         background-color: #030712;
-        background-image: 
-          radial-gradient(circle at 10% 20%, rgb(var(--color-neon), 0.05) 0%, transparent 40%), 
-          radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 40%),
-          linear-gradient(rgba(255,255,255,0.01) 50%, rgba(0,0,0,0.05) 50%);
-        background-size: 100% 4px, 100% 100%;
+        background-image:
+          radial-gradient(650px circle at var(--mx) var(--my), rgb(var(--color-neon), 0.11), transparent 45%),
+          radial-gradient(circle at 12% 18%, rgb(var(--color-neon), 0.06) 0%, transparent 42%),
+          radial-gradient(circle at 88% 82%, rgba(168, 85, 247, 0.07) 0%, transparent 45%),
+          linear-gradient(rgba(255,255,255,0.012) 50%, rgba(0,0,0,0.06) 50%);
+        background-size: 100% 100%, 100% 100%, 100% 100%, 100% 4px;
         background-attachment: fixed;
       }
 
-      /* Un-template HUD Custom Design */
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* 1 & 4. Liquid Glass dengan Pointer Specular Highlight & Rim Light */
       .glass-hud {
-        background: linear-gradient(135deg, rgba(13, 22, 42, 0.85) 0%, rgba(5, 10, 20, 0.95) 100%);
-        backdrop-filter: blur(25px);
-        -webkit-backdrop-filter: blur(25px);
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.07), transparent 60%),
+          linear-gradient(145deg, rgba(15, 25, 48, 0.82) 0%, rgba(6, 11, 22, 0.94) 100%);
+        backdrop-filter: blur(26px) saturate(140%);
+        -webkit-backdrop-filter: blur(26px) saturate(140%);
         border: 1px solid rgb(var(--color-neon), 0.2);
-        box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255,255,255,0.05);
+        box-shadow:
+          0 16px 44px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1),
+          inset 0 -1px 0 rgb(var(--color-neon), 0.08);
+        transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .glass-hud:hover {
+        border-color: rgb(var(--color-neon), 0.38);
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.65),
+          0 0 28px rgb(var(--color-neon), 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16);
       }
 
       .pro-hud {
-        background: linear-gradient(145deg, rgba(7, 10, 22, 0.95) 0%, rgba(2, 4, 10, 0.98) 100%);
-        backdrop-filter: blur(30px);
-        border: 1px solid rgb(var(--color-neon), 0.35);
-        box-shadow: 0 0 50px rgba(var(--color-neon), 0.08), inset 0 0 25px rgba(0,0,0,0.9);
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(480px circle at var(--mx) var(--my), rgb(var(--color-neon), 0.09), transparent 62%),
+          linear-gradient(150deg, rgba(9, 14, 29, 0.92) 0%, rgba(3, 5, 13, 0.98) 100%);
+        backdrop-filter: blur(30px) saturate(145%);
+        -webkit-backdrop-filter: blur(30px) saturate(145%);
+        border: 1px solid rgb(var(--color-neon), 0.32);
+        box-shadow:
+          0 18px 48px rgba(0, 0, 0, 0.65),
+          0 0 36px rgb(var(--color-neon), 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.09),
+          inset 0 0 24px rgba(0, 0, 0, 0.85);
+        transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .pro-hud:hover {
+        border-color: rgb(var(--color-neon), 0.5);
+      }
+
+      /* 3. Optical Glass Viewfinder Frame */
+      .optical-lens {
+        position: relative;
+      }
+
+      .optical-lens::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 25;
+        border-radius: inherit;
+        background:
+          radial-gradient(circle at center, transparent 58%, rgba(2, 6, 23, 0.52) 100%),
+          linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0%, transparent 28%, transparent 72%, rgb(var(--color-neon), 0.06) 100%);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+
+      .metric-sheen {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .metric-sheen::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 45%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+        animation: barSheen 2.4s ease-in-out infinite;
+      }
+
+      @keyframes barSheen {
+        0% { left: -45%; }
+        100% { left: 120%; }
       }
 
       .glow-border { position: relative; }
       .glow-border::before {
         content: ''; position: absolute; inset: -1px;
-        background: linear-gradient(90deg, rgb(var(--color-neon)), #a855f7, transparent);
-        border-radius: inherit; z-index: -1; opacity: 0.4; transition: opacity 0.4s ease;
+        background: linear-gradient(120deg, rgb(var(--color-neon)), rgba(255,255,255,0.14), #a855f7);
+        border-radius: inherit; z-index: -1; opacity: 0.35; transition: opacity 0.4s ease;
       }
-      .glow-border:hover::before { opacity: 0.9; }
+      .glow-border:hover::before { opacity: 0.85; }
 
       .bg-grid {
         background-size: 32px 32px;
@@ -101,7 +178,7 @@
       }
 
       input[type=range] {
-        -webkit-appearance: none; background: rgba(255, 255, 255, 0.1); border-radius: 8px; height: 5px;
+        -webkit-appearance: none; background: rgba(255, 255, 255, 0.12); border-radius: 8px; height: 5px;
       }
       input[type=range]::-webkit-slider-thumb {
         -webkit-appearance: none; height: 14px; width: 14px; border-radius: 4px;
@@ -114,7 +191,7 @@
     <!-- ================= CINEMATIC INTRO BOOT ANIMATION ================= -->
     <div id="intro-screen" class="fixed inset-0 z-[9999] bg-[#030712] flex flex-col items-center justify-center font-mono p-6 transition-opacity duration-700">
       <div class="w-full max-w-md space-y-4">
-        <div class="flex items-center justify-between text-xs text-cyber-neon tracking-widest border-b border-cyber-neon/30 pb-2">
+        <div class="flex items-center justify-between text-xs text-cyber-neon tracking-widest border-b border-cyber-neon/30 pb-2 tabular-nums">
           <span>[SYSTEM_BOOT_SEQUENCE]</span>
           <span id="boot-percent">0%</span>
         </div>
@@ -126,68 +203,79 @@
         </div>
       </div>
     </div>
-    <!-- ================================================================= -->
 
     <!-- ================= INTRUDER LOCKDOWN ================= -->
-    <div id="intruder-lockdown" class="hidden fixed inset-0 z-[999] bg-cyber-danger/15 flex flex-col items-center justify-center animate-glitch-red backdrop-blur-md">
-      <i class="fa-solid fa-triangle-exclamation text-8xl text-white mb-6 animate-pulse"></i>
-      <h1 class="text-4xl sm:text-7xl text-white font-black font-mono tracking-tighter text-center">SYSTEM LOCKED</h1>
-      <p class="text-white text-lg sm:text-2xl font-mono mt-2 mb-10 font-bold bg-black px-4 py-1">UNAUTHORIZED BIOMETRIC DETECTED</p>
-      <button onclick="rebootSystem()" class="px-8 py-4 bg-black border border-white text-white font-mono font-bold hover:bg-white hover:text-black transition-all">
-        [ INITIATE REBOOT ]
-      </button>
+    <div id="intruder-lockdown" class="hidden fixed inset-0 z-[999] bg-cyber-danger/15 flex flex-col items-center justify-center animate-glitch-red backdrop-blur-md p-6">
+      <div class="pro-hud px-8 py-10 rounded-3xl border border-cyber-danger/50 flex flex-col items-center max-w-xl w-full text-center">
+        <span class="px-3 py-1 rounded-full bg-cyber-danger/20 border border-cyber-danger/40 text-red-300 text-[10px] font-mono tracking-[0.22em] mb-5">SECURITY CONTAINMENT</span>
+        <i class="fa-solid fa-triangle-exclamation text-6xl sm:text-7xl text-white mb-5 animate-pulse"></i>
+        <h1 class="text-3xl sm:text-6xl text-white font-black font-mono tracking-tight">SYSTEM LOCKED</h1>
+        <p class="text-red-200 text-sm sm:text-lg font-mono mt-3 mb-8 tracking-wide bg-black/75 border border-red-500/30 px-4 py-1.5 rounded-xl">UNAUTHORIZED BIOMETRIC DETECTED</p>
+        <button onclick="rebootSystem()" class="px-8 py-4 rounded-2xl bg-black/90 border border-white/80 text-white font-mono text-xs sm:text-sm font-bold tracking-wider hover:bg-white hover:text-black active:scale-95 transition-all">
+          [ INITIATE REBOOT ]
+        </button>
+      </div>
     </div>
 
-    <!-- ================= MODAL INPUT PIN ================= -->
-    <div id="pin-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/95 backdrop-blur-xl transition-all">
-      <div class="pro-hud p-8 rounded-none w-[90%] max-w-sm border-2 border-cyber-neon shadow-[0_0_50px_rgba(var(--color-neon),0.2)]">
-        <h3 class="text-cyber-neon font-black font-mono text-xl mb-4 text-center tracking-widest"><i class="fa-solid fa-terminal"></i> SYS.LOGIN</h3>
-        <p class="text-slate-400 text-xs font-mono text-center mb-4">ENTER 6-DIGIT ADMIN PASSCODE:</p>
-        <input type="password" id="pin-input" maxlength="6" class="w-full bg-black border border-cyber-neon/50 text-cyber-neon text-center text-3xl font-mono py-3 mb-4 outline-none focus:border-cyber-neon focus:shadow-[0_0_15px_rgba(var(--color-neon),0.5)] transition-all" autocomplete="off">
+    <!-- ================= MODAL INPUT PIN (4. UNIFIED LIQUID GLASS) ================= -->
+    <div id="pin-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-xl transition-all p-4">
+      <div class="pro-hud p-7 sm:p-8 rounded-3xl w-full max-w-sm border border-cyber-neon/45 shadow-[0_0_50px_rgba(var(--color-neon),0.16)]">
+        <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 tracking-widest mb-3">
+          <span>PROTOCOL // AUTH</span>
+          <span class="text-cyber-neon">AES-256</span>
+        </div>
+        <h3 class="text-cyber-neon font-black font-mono text-xl mb-2 text-center tracking-widest"><i class="fa-solid fa-terminal mr-1"></i> SYS.LOGIN</h3>
+        <p class="text-slate-400 text-xs font-mono text-center mb-5">ENTER 6-DIGIT ADMIN PASSCODE:</p>
+        <input type="password" id="pin-input" maxlength="6" class="w-full bg-slate-950/90 border border-cyber-neon/40 text-cyber-neon text-center text-3xl font-mono py-3.5 mb-4 rounded-2xl tabular-nums tracking-[0.35em] outline-none focus:border-cyber-neon focus:shadow-[0_0_18px_rgba(var(--color-neon),0.35)] transition-all" autocomplete="off">
         <p id="pin-error" class="hidden text-cyber-danger font-mono text-xs text-center mb-4 animate-pulse">ACCESS DENIED. INCORRECT PIN.</p>
         <div class="flex gap-3">
-          <button onclick="closePinModal()" class="flex-1 py-3 bg-slate-900 border border-slate-700 text-slate-400 font-mono text-xs font-bold hover:bg-slate-800 transition-all">CANCEL</button>
-          <button onclick="verifyPin()" class="flex-1 py-3 bg-cyber-neon/20 border border-cyber-neon text-cyber-neon font-mono text-xs font-bold hover:bg-cyber-neon hover:text-black transition-all">VERIFY</button>
+          <button onclick="closePinModal()" class="flex-1 py-3 rounded-2xl glass-hud border border-slate-700/70 text-slate-300 font-mono text-xs font-bold hover:border-slate-500 hover:text-white active:scale-95 transition-all">CANCEL</button>
+          <button onclick="verifyPin()" class="flex-1 py-3 rounded-2xl bg-cyber-neon/20 border border-cyber-neon/70 text-cyber-neon font-mono text-xs font-bold hover:bg-cyber-neon hover:text-slate-950 active:scale-95 transition-all">VERIFY</button>
         </div>
       </div>
     </div>
 
-    <!-- ================= MODAL CHEAT (RAHASIA) ================= -->
-    <div id="cheat-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-md transition-all p-4">
-      <div class="pro-hud p-6 sm:p-8 rounded-3xl w-full max-w-sm border border-red-500/50 shadow-[0_0_50px_rgba(239,68,68,0.2)] max-h-[90vh] overflow-y-auto">
-        <h3 class="text-red-500 font-black font-mono text-xl mb-2 text-center tracking-widest flex flex-col items-center gap-2">
-          <i class="fa-solid fa-user-secret text-3xl"></i> ADMIN OVERRIDE
+    <!-- ================= MODAL CHEAT (4. UNIFIED LIQUID GLASS) ================= -->
+    <div id="cheat-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-xl transition-all p-4">
+      <div class="pro-hud p-6 sm:p-8 rounded-3xl w-full max-w-sm border border-cyber-neon/40 shadow-[0_0_55px_rgba(var(--color-neon),0.14)] max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 tracking-widest mb-3">
+          <span>OVERRIDE // CONSOLE</span>
+          <span class="text-red-400">ROOT ACCESS</span>
+        </div>
+        <h3 class="text-white font-black font-mono text-xl mb-1.5 text-center tracking-widest flex flex-col items-center gap-2">
+          <span class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/40 flex items-center justify-center text-red-400"><i class="fa-solid fa-user-secret text-2xl"></i></span>
+          <span>ADMIN OVERRIDE</span>
         </h3>
-        <p class="text-slate-400 text-[10px] font-mono text-center mb-6">FORCE AI BIOMETRIC RESULTS</p>
+        <p class="text-slate-400 text-[10px] font-mono text-center mb-6 tracking-wider">FORCE BIOMETRIC RESULT & VOICE</p>
         
-        <div class="space-y-3 font-mono text-sm">
-          <button onclick="setCheat('success')" class="w-full py-3 rounded-xl bg-emerald-950/50 border border-emerald-500/50 text-emerald-400 hover:bg-emerald-900 hover:border-emerald-400 transition-all font-bold tracking-wider">
+        <div class="space-y-2.5 font-mono text-xs sm:text-sm">
+          <button onclick="setCheat('success')" class="w-full py-3 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-900/60 hover:border-emerald-400 active:scale-[0.98] transition-all font-bold tracking-wider">
             <i class="fa-solid fa-check-circle mr-2"></i> FORCE SUKSES
           </button>
-          <button onclick="setCheat('fail')" class="w-full py-3 rounded-xl bg-red-950/50 border border-red-500/50 text-red-400 hover:bg-red-900 hover:border-red-400 transition-all font-bold tracking-wider">
+          <button onclick="setCheat('fail')" class="w-full py-3 rounded-2xl bg-red-950/50 border border-red-500/40 text-red-300 hover:bg-red-900/60 hover:border-red-400 active:scale-[0.98] transition-all font-bold tracking-wider">
             <i class="fa-solid fa-circle-xmark mr-2"></i> FORCE GAGAL
           </button>
-          <button onclick="setCheat('random')" class="w-full py-3 rounded-xl bg-slate-800/50 border border-slate-600/50 text-slate-300 hover:bg-slate-700 hover:border-slate-500 transition-all font-bold tracking-wider">
+          <button onclick="setCheat('random')" class="w-full py-3 rounded-2xl glass-hud border border-slate-700/70 text-slate-300 hover:border-cyber-neon/50 hover:text-white active:scale-[0.98] transition-all font-bold tracking-wider">
             <i class="fa-solid fa-dice mr-2"></i> NORMAL (RANDOM)
           </button>
         </div>
 
-        <div class="mt-6 border-t border-slate-800 pt-4 space-y-3">
-          <p class="text-[10px] font-mono text-center text-cyber-neon font-bold tracking-widest"><i class="fa-solid fa-microphone-lines"></i> CUSTOM AI VOICE ROAST</p>
+        <div class="mt-6 border-t border-slate-800/90 pt-4 space-y-3">
+          <p class="text-[10px] font-mono text-center text-cyber-neon font-bold tracking-widest"><i class="fa-solid fa-microphone-lines mr-1"></i> CUSTOM AI VOICE ROAST</p>
           <div>
-            <label class="text-[9px] text-emerald-400 font-mono mb-1 block uppercase">Teks Sukses:</label>
-            <input type="text" id="voice-success-input" placeholder="Akses diterima..." class="w-full bg-black border border-emerald-500/30 text-emerald-400 text-xs font-mono p-2 rounded-lg outline-none focus:border-emerald-400 transition-all">
+            <label class="text-[9px] text-emerald-400 font-mono mb-1 block uppercase tracking-wider">Teks Sukses:</label>
+            <input type="text" id="voice-success-input" placeholder="Akses diterima..." class="w-full bg-slate-950/90 border border-emerald-500/30 text-emerald-300 text-xs font-mono px-3 py-2.5 rounded-xl outline-none focus:border-emerald-400 transition-all">
           </div>
           <div>
-            <label class="text-[9px] text-red-400 font-mono mb-1 block uppercase">Teks Gagal:</label>
-            <input type="text" id="voice-fail-input" placeholder="Ancaman keamanan..." class="w-full bg-black border border-red-500/30 text-red-400 text-xs font-mono p-2 rounded-lg outline-none focus:border-red-400 transition-all">
+            <label class="text-[9px] text-red-400 font-mono mb-1 block uppercase tracking-wider">Teks Gagal:</label>
+            <input type="text" id="voice-fail-input" placeholder="Ancaman keamanan..." class="w-full bg-slate-950/90 border border-red-500/30 text-red-300 text-xs font-mono px-3 py-2.5 rounded-xl outline-none focus:border-red-400 transition-all">
           </div>
         </div>
 
-        <div class="mt-6 text-center border-t border-slate-800 pt-4">
-          <span id="cheat-status-text" class="text-xs font-mono font-bold text-slate-400">STATUS: NORMAL</span>
+        <div class="mt-5 text-center border-t border-slate-800/90 pt-4">
+          <span id="cheat-status-text" class="text-xs font-mono font-bold text-slate-400 tracking-wider">STATUS: NORMAL</span>
         </div>
-        <button onclick="closeCheatModal()" class="mt-4 w-full py-3 rounded-xl glass-hud text-slate-400 text-xs font-bold hover:text-white hover:border-cyber-neon transition-all">
+        <button onclick="closeCheatModal()" class="mt-4 w-full py-3 rounded-2xl glass-hud text-slate-300 text-xs font-mono font-bold tracking-wider hover:text-white hover:border-cyber-neon active:scale-[0.98] transition-all">
           SIMPAN & TUTUP PANEL
         </button>
       </div>
@@ -199,31 +287,31 @@
 
     <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-grow flex flex-col relative z-10 animate-fade-in">
       
-      <!-- HEADER -->
+      <!-- HEADER (2. SHARP TYPOGRAPHY & HUD HIERARCHY) -->
       <header class="flex items-center justify-between pb-5 border-b border-slate-800/80 mb-6">
-        <div class="flex items-center gap-3">
-          <div class="relative w-11 h-11 rounded-2xl bg-slate-900 border border-cyber-neon/40 flex items-center justify-center text-cyber-neon shadow-[0_0_15px_rgba(var(--color-neon),0.3)] hover:scale-105 transition-all duration-300">
-            <i class="fa-solid fa-shield-halved text-xl"></i>
+        <div class="flex items-center gap-3.5">
+          <div class="relative w-11 h-11 rounded-2xl glass-hud border-cyber-neon/40 flex items-center justify-center text-cyber-neon shadow-[0_0_18px_rgba(var(--color-neon),0.22)] hover:scale-105 transition-all duration-300">
+            <i class="fa-solid fa-shield-halved text-lg"></i>
           </div>
           <div>
-            <button id="logo-trigger" class="flex items-center gap-2 text-left active:scale-95 transition-transform outline-none">
-              <span class="font-black text-2xl tracking-wider font-mono bg-gradient-to-r from-cyber-neon via-white to-cyber-purple bg-clip-text text-transparent">CEK.MUKA</span>
-              <span class="px-2 py-0.5 text-[9px] font-mono font-bold bg-cyber-danger/20 text-cyber-danger border border-cyber-danger/30 rounded"><i class="fa-solid fa-lock text-[8px]"></i> SECURE</span>
+            <button id="logo-trigger" class="flex items-center gap-2.5 text-left active:scale-95 transition-transform outline-none">
+              <span class="font-black text-2xl tracking-tight font-mono bg-gradient-to-r from-cyber-neon via-white to-cyber-purple bg-clip-text text-transparent">CEK.MUKA</span>
+              <span class="px-2 py-0.5 text-[9px] font-mono font-bold tracking-widest bg-cyber-danger/15 text-red-300 border border-cyber-danger/35 rounded-md"><i class="fa-solid fa-lock text-[8px] mr-0.5"></i> SECURE</span>
             </button>
           </div>
         </div>
-        <button id="sound-toggle" onclick="toggleAudio()" class="px-3.5 py-2 rounded-xl glass-hud text-slate-300 text-xs font-mono flex items-center gap-2 hover:border-cyber-neon active:scale-95 transition-all duration-300">
+        <button id="sound-toggle" onclick="toggleAudio()" class="px-3.5 py-2 rounded-xl glass-hud text-slate-300 text-xs font-mono tracking-wide flex items-center gap-2 hover:border-cyber-neon active:scale-95 transition-all duration-300">
           <i id="sound-icon" class="fa-solid fa-volume-high text-cyber-neon"></i>
           <span id="sound-text" class="hidden sm:inline">SFX & VOICE: ON</span>
         </button>
       </header>
 
       <!-- TAB NAVIGASI -->
-      <div class="flex gap-2 sm:gap-4 border-b border-slate-800 mb-8">
-        <button id="tab-biasa" onclick="switchTab('biasa')" class="px-4 py-3 font-mono font-bold text-xs sm:text-sm text-cyber-neon border-b-2 border-cyber-neon transition-all flex items-center gap-2 hover:bg-cyber-neon/5">
+      <div class="flex gap-2 sm:gap-4 border-b border-slate-800/90 mb-8">
+        <button id="tab-biasa" onclick="switchTab('biasa')" class="px-4 py-3 font-mono font-bold text-xs sm:text-sm tracking-wider text-cyber-neon border-b-2 border-cyber-neon transition-all flex items-center gap-2 hover:bg-cyber-neon/5">
           <i class="fa-solid fa-crosshairs"></i> SCANNER UTAMA
         </button>
-        <button id="tab-pro" onclick="switchTab('pro')" class="px-4 py-3 font-mono font-bold text-xs sm:text-sm text-slate-500 hover:text-cyber-neon border-b-2 border-transparent transition-all flex items-center gap-2 hover:bg-cyber-neon/5">
+        <button id="tab-pro" onclick="switchTab('pro')" class="px-4 py-3 font-mono font-bold text-xs sm:text-sm tracking-wider text-slate-500 hover:text-cyber-neon border-b-2 border-transparent transition-all flex items-center gap-2 hover:bg-cyber-neon/5">
           <i class="fa-solid fa-layer-group"></i> PRO ENGINE
         </button>
       </div>
@@ -231,26 +319,27 @@
       <!-- KONTEN UTAMA -->
       <main class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start transition-all duration-700">
         
-        <!-- KOLOM KIRI (INFO) -->
+        <!-- KOLOM KIRI (2. TYPOGRAPHY & TABULAR METRICS) -->
         <section id="kolom-kiri" class="lg:col-span-5 space-y-6 sticky top-8 transition-all duration-500 opacity-100 block">
-          <div id="ai-status-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-cyber-neon/30 text-emerald-400 text-xs font-mono shadow-[0_0_10px_rgba(16,185,129,0.15)]">
-            <i class="fa-solid fa-shield-check"></i> <span>SECURE ENGINE ACTIVE</span>
+          <div id="ai-status-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-hud border-cyber-neon/35 text-emerald-300 text-[11px] font-mono tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-pulse"></span>
+            <i class="fa-solid fa-shield-check text-cyber-neon"></i> <span>SECURE ENGINE ACTIVE</span>
           </div>
-          <h1 class="text-4xl sm:text-5xl font-black tracking-tight leading-none text-white">
-            Analisis Wajah <br><span class="bg-gradient-to-r from-cyber-neon via-emerald-300 to-cyber-accent bg-clip-text text-transparent">Hologram Realtime</span>
+          <h1 class="text-4xl sm:text-5xl font-black tracking-tight leading-[1.06] text-white">
+            Analisis Wajah <br><span class="bg-gradient-to-r from-cyber-neon via-emerald-200 to-cyber-accent bg-clip-text text-transparent">Hologram Realtime</span>
           </h1>
-          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">Sistem pemindai tingkat tinggi dengan proteksi biometrik dan enkripsi objek langsung.</p>
-          <div class="grid grid-cols-3 gap-3 pt-2">
-            <div class="glass-hud p-3 rounded-2xl border-slate-800 text-center hover:-translate-y-1 transition-all duration-300">
-              <span class="block text-[10px] text-slate-400 font-mono uppercase">Akurasi</span>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-md">Sistem pemindai tingkat tinggi dengan proteksi biometrik dan enkripsi objek langsung.</p>
+          <div class="grid grid-cols-3 gap-3 pt-2 tabular-nums">
+            <div class="glass-hud p-3.5 rounded-2xl border-slate-800/80 text-center hover:-translate-y-1 transition-all duration-300">
+              <span class="block text-[10px] text-slate-400 font-mono tracking-widest uppercase mb-1">Akurasi</span>
               <span class="text-lg font-bold font-mono text-cyber-neon">99.8%</span>
             </div>
-            <div class="glass-hud p-3 rounded-2xl border-slate-800 text-center hover:-translate-y-1 transition-all duration-300">
-              <span class="block text-[10px] text-slate-400 font-mono uppercase">Latency</span>
+            <div class="glass-hud p-3.5 rounded-2xl border-slate-800/80 text-center hover:-translate-y-1 transition-all duration-300">
+              <span class="block text-[10px] text-slate-400 font-mono tracking-widest uppercase mb-1">Latency</span>
               <span class="text-lg font-bold font-mono text-cyber-purple">10ms</span>
             </div>
-            <div class="glass-hud p-3 rounded-2xl border-slate-800 text-center hover:-translate-y-1 transition-all duration-300">
-              <span class="block text-[10px] text-slate-400 font-mono uppercase">FPS</span>
+            <div class="glass-hud p-3.5 rounded-2xl border-slate-800/80 text-center hover:-translate-y-1 transition-all duration-300">
+              <span class="block text-[10px] text-slate-400 font-mono tracking-widest uppercase mb-1">FPS</span>
               <span class="fps-val text-lg font-bold font-mono text-cyber-accent">60.0</span>
             </div>
           </div>
@@ -259,64 +348,70 @@
         <!-- KOLOM KANAN -->
         <section id="kolom-kanan" class="lg:col-span-7 relative transition-all duration-700">
           
-          <!-- INTI KAMERA -->
+          <!-- INTI KAMERA (3. OPTICAL GLASS VIEWFINDER) -->
           <div id="camera-core-wrapper" class="hidden">
-            <div id="camera-core" class="absolute inset-0 w-full h-full bg-slate-950 flex flex-col items-center justify-center overflow-hidden rounded-3xl shadow-[inset_0_0_50px_rgba(0,0,0,0.8)] border border-slate-800">
+            <div id="camera-core" class="optical-lens absolute inset-0 w-full h-full bg-slate-950 flex flex-col items-center justify-center overflow-hidden rounded-3xl shadow-[inset_0_0_55px_rgba(0,0,0,0.85)] border border-slate-800/90">
+              <!-- Minimalist Optical Corner Reticles -->
+              <div class="absolute top-3 left-3 w-4 h-4 border-t border-l border-cyber-neon/50 z-20 pointer-events-none rounded-tl-md"></div>
+              <div class="absolute top-3 right-3 w-4 h-4 border-t border-r border-cyber-neon/50 z-20 pointer-events-none rounded-tr-md"></div>
+              <div class="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-cyber-neon/50 z-20 pointer-events-none rounded-bl-md"></div>
+              <div class="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-cyber-neon/50 z-20 pointer-events-none rounded-br-md"></div>
+
               <video id="camera-video" class="hidden absolute w-full h-full object-contain transition-transform duration-200" autoplay playsinline muted></video>
               <canvas id="capture-canvas" class="hidden"></canvas>
               <img id="result-image" class="hidden absolute inset-0 w-full h-full object-contain z-10 transition-transform duration-200" alt="Hasil Scan">
 
-              <div id="fake-terminal-log" class="hidden absolute inset-0 z-20 bg-slate-950/75 p-4 font-mono text-[10px] text-cyber-neon flex flex-col justify-end pointer-events-none"></div>
+              <div id="fake-terminal-log" class="hidden absolute inset-0 z-20 bg-slate-950/75 p-4 font-mono text-[10px] text-cyber-neon flex flex-col justify-end pointer-events-none tabular-nums"></div>
 
               <div id="laser-overlay" class="hidden absolute inset-0 z-20 pointer-events-none overflow-hidden">
                 <div class="w-full h-1 bg-cyber-neon shadow-[0_0_25px_rgba(var(--color-neon),1)] absolute animate-scan-laser z-30"></div>
               </div>
 
-              <div id="camera-controls" class="hidden absolute bottom-4 z-50 flex items-center justify-center gap-4 bg-slate-900/85 backdrop-blur-md px-5 py-2.5 rounded-full border border-cyber-neon/40 shadow-lg">
+              <div id="camera-controls" class="hidden absolute bottom-4 z-50 flex items-center justify-center gap-4 glass-hud px-5 py-2.5 rounded-full border-cyber-neon/40 shadow-lg tabular-nums">
                 <button id="btn-flip" class="text-slate-300 hover:text-cyber-neon transition-colors active:scale-90" title="Tukar Kamera"><i class="fa-solid fa-camera-rotate text-lg"></i></button>
-                <div class="h-5 w-px bg-slate-700"></div>
+                <div class="h-5 w-px bg-slate-700/80"></div>
                 <div class="flex items-center gap-3">
                   <i class="fa-solid fa-magnifying-glass-minus text-xs text-slate-400"></i>
                   <input type="range" id="zoom-slider" min="1" max="3" step="0.1" value="1" class="w-20 sm:w-28">
                   <i class="fa-solid fa-magnifying-glass-plus text-xs text-slate-400"></i>
                 </div>
-                <span id="zoom-val" class="text-cyber-neon font-mono text-[10px] w-6 text-right font-bold">1.0x</span>
+                <span id="zoom-val" class="text-cyber-neon font-mono text-[10px] w-7 text-right font-bold">1.0x</span>
               </div>
 
-              <div id="camera-empty" class="absolute inset-0 flex flex-col items-center justify-center p-6 space-y-4 z-10 bg-slate-950/80 backdrop-blur-sm">
+              <div id="camera-empty" class="absolute inset-0 flex flex-col items-center justify-center p-6 space-y-4 z-10 bg-slate-950/75 backdrop-blur-md">
                 <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
-                  <div class="absolute inset-0 rounded-full border-2 border-dashed border-cyber-neon/40 animate-spin-slow"></div>
-                  <div class="w-14 h-14 rounded-full bg-slate-900 border border-cyber-neon/60 flex items-center justify-center text-cyber-neon text-2xl shadow-[0_0_20px_rgba(var(--color-neon),0.2)]"><i class="fa-solid fa-camera"></i></div>
+                  <div class="absolute inset-0 rounded-full border border-dashed border-cyber-neon/45 animate-spin-slow"></div>
+                  <div class="w-14 h-14 rounded-2xl glass-hud border-cyber-neon/50 flex items-center justify-center text-cyber-neon text-2xl shadow-[0_0_20px_rgba(var(--color-neon),0.18)]"><i class="fa-solid fa-camera"></i></div>
                 </div>
-                <div class="text-center"><h3 class="text-white font-bold font-mono tracking-wider">STANDBY</h3></div>
+                <div class="text-center"><h3 class="text-white font-bold font-mono text-xs tracking-[0.22em]">STANDBY</h3></div>
               </div>
 
-              <div id="camera-status" class="hidden absolute top-4 left-4 right-4 z-40 p-3 rounded-xl bg-slate-900/90 backdrop-blur font-mono text-xs text-center border border-cyber-neon/40 text-cyber-neon font-bold transition-all duration-300"></div>
+              <div id="camera-status" class="hidden absolute top-4 left-4 right-4 z-40 p-3 rounded-2xl glass-hud font-mono text-xs text-center border-cyber-neon/40 text-cyber-neon font-bold transition-all duration-300"></div>
             </div>
           </div>
 
           <!-- TAMPILAN 1: SCANNER UTAMA -->
           <div id="view-biasa" class="glass-hud p-4 sm:p-6 rounded-3xl glow-border relative block space-y-4">
-            <div class="flex items-center justify-between px-1 font-mono text-xs">
-              <div class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-camera text-cyber-neon"></i> <span class="tracking-wider">SYS.VIEWFINDER</span></div>
-              <div class="flex items-center gap-2"><span class="status-dot w-2.5 h-2.5 rounded-full bg-slate-600"></span><span class="status-text text-slate-400">OFFLINE</span></div>
+            <div class="flex items-center justify-between px-1 font-mono text-xs tracking-wider">
+              <div class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-camera text-cyber-neon"></i> <span>SYS.VIEWFINDER</span></div>
+              <div class="flex items-center gap-2"><span class="status-dot w-2 h-2 rounded-full bg-slate-600"></span><span class="status-text text-slate-400">OFFLINE</span></div>
             </div>
             <div id="slot-biasa" class="relative aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-inner bg-slate-950"></div>
-            <div id="result-stats-biasa" class="hidden p-4 rounded-2xl bg-slate-900/50 border border-cyber-neon/20 grid grid-cols-2 gap-3 font-mono text-xs">
+            <div id="result-stats-biasa" class="hidden p-4 rounded-2xl glass-hud border-cyber-neon/25 grid grid-cols-2 gap-4 font-mono text-xs tabular-nums transition-all duration-500">
               <div>
-                <span class="text-slate-400 block mb-1">AURA VIBES</span>
-                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden"><div id="bar-aura-biasa" class="bg-cyber-neon h-full transition-all duration-1000 shadow-[0_0_10px_rgba(var(--color-neon),0.8)]" style="width: 0%"></div></div>
+                <span class="text-slate-400 block mb-1.5 tracking-wider text-[10px]">AURA VIBES</span>
+                <div class="w-full bg-slate-900/90 h-2 rounded-full overflow-hidden border border-white/5"><div id="bar-aura-biasa" class="metric-sheen bg-cyber-neon h-full transition-all duration-1000 shadow-[0_0_12px_rgba(var(--color-neon),0.75)]" style="width: 0%"></div></div>
               </div>
               <div>
-                <span class="text-slate-400 block mb-1">KEMIRIPAN</span>
-                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden"><div id="bar-charm-biasa" class="bg-cyber-purple h-full transition-all duration-1000 shadow-[0_0_10px_rgba(168,85,247,0.8)]" style="width: 0%"></div></div>
+                <span class="text-slate-400 block mb-1.5 tracking-wider text-[10px]">KEMIRIPAN</span>
+                <div class="w-full bg-slate-900/90 h-2 rounded-full overflow-hidden border border-white/5"><div id="bar-charm-biasa" class="metric-sheen bg-cyber-purple h-full transition-all duration-1000 shadow-[0_0_12px_rgba(168,85,247,0.75)]" style="width: 0%"></div></div>
               </div>
             </div>
             <div class="pt-2 space-y-3 relative z-40">
-              <button class="btn-start w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-cyber-neon via-emerald-400 to-cyber-accent hover:opacity-90 text-slate-950 font-black font-mono text-sm tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(var(--color-neon),0.3)] hover:shadow-[0_5px_25px_rgba(var(--color-neon),0.6)] active:scale-95 transition-all duration-300">
+              <button class="btn-start w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-cyber-neon via-emerald-300 to-cyber-accent hover:brightness-105 text-slate-950 font-black font-mono text-sm tracking-wider flex items-center justify-center gap-2 shadow-[0_0_22px_rgba(var(--color-neon),0.28)] hover:shadow-[0_6px_28px_rgba(var(--color-neon),0.5)] active:scale-[0.98] transition-all duration-300">
                 <i class="fa-solid fa-power-off"></i> <span>START CAMERA SCAN</span>
               </button>
-              <button class="btn-reset hidden w-full py-4 px-6 rounded-2xl glass-hud hover:bg-slate-800/80 text-slate-200 font-bold font-mono text-xs tracking-wider flex items-center justify-center gap-2 hover:shadow-[0_5px_20px_rgba(var(--color-neon),0.2)] active:scale-95 transition-all duration-300">
+              <button class="btn-reset hidden w-full py-4 px-6 rounded-2xl glass-hud hover:bg-slate-800/80 text-slate-200 font-bold font-mono text-xs tracking-wider flex items-center justify-center gap-2 hover:border-cyber-neon/50 active:scale-[0.98] transition-all duration-300">
                 <i class="fa-solid fa-rotate-right text-cyber-neon"></i> <span>SCAN REPEAT / COBA LAGI</span>
               </button>
             </div>
@@ -324,37 +419,37 @@
 
           <!-- TAMPILAN 2: PRO DASHBOARD -->
           <div id="view-pro" class="hidden flex-col gap-6">
-            <div class="pro-hud p-5 rounded-2xl flex items-center justify-between border-l-4 border-l-cyber-neon">
+            <div class="pro-hud p-5 rounded-3xl flex items-center justify-between border-l-4 border-l-cyber-neon">
               <div>
                 <h2 class="text-xl sm:text-2xl font-black text-white font-mono tracking-wide uppercase flex items-center gap-3"><i class="fa-solid fa-network-wired text-cyber-neon"></i> ADVANCED ENGINE</h2>
-                <p class="text-cyber-neon/70 font-mono text-[10px] mt-1 tracking-[0.2em]">SYS.OVERRIDE // LEVEL: ADMINISTRATOR</p>
+                <p class="text-cyber-neon/75 font-mono text-[10px] mt-1 tracking-[0.2em]">SYS.OVERRIDE // LEVEL: ADMINISTRATOR</p>
               </div>
-              <div class="hidden sm:flex text-right flex-col font-mono text-xs text-slate-400">
+              <div class="hidden sm:flex text-right flex-col font-mono text-xs text-slate-400 tabular-nums">
                 <span>FPS: <span class="fps-val text-cyber-accent font-bold">60</span></span><span>LAT: <span class="text-cyber-purple font-bold">10ms</span></span>
               </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div class="lg:col-span-2 pro-hud p-2 rounded-[2rem] relative overflow-hidden group border border-slate-700/50">
-                <div class="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-cyber-neon z-20 pointer-events-none rounded-tl-lg"></div>
-                <div class="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-cyber-neon z-20 pointer-events-none rounded-tr-lg"></div>
-                <div class="absolute bottom-4 left-4 w-6 h-6 border-b-2 border-l-2 border-cyber-neon z-20 pointer-events-none rounded-bl-lg"></div>
-                <div class="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-cyber-neon z-20 pointer-events-none rounded-br-lg"></div>
+              <div class="lg:col-span-2 pro-hud p-2.5 rounded-[2rem] relative overflow-hidden group border border-slate-700/50">
+                <div class="absolute top-4 left-4 w-5 h-5 border-t-2 border-l-2 border-cyber-neon/80 z-20 pointer-events-none rounded-tl-lg"></div>
+                <div class="absolute top-4 right-4 w-5 h-5 border-t-2 border-r-2 border-cyber-neon/80 z-20 pointer-events-none rounded-tr-lg"></div>
+                <div class="absolute bottom-4 left-4 w-5 h-5 border-b-2 border-l-2 border-cyber-neon/80 z-20 pointer-events-none rounded-bl-lg"></div>
+                <div class="absolute bottom-4 right-4 w-5 h-5 border-b-2 border-r-2 border-cyber-neon/80 z-20 pointer-events-none rounded-br-lg"></div>
                 <div id="slot-pro" class="relative w-full aspect-video rounded-3xl overflow-hidden bg-slate-950 bg-grid"></div>
               </div>
 
               <!-- PANEL KANAN -->
-              <div class="pro-hud p-6 rounded-3xl flex flex-col space-y-6">
+              <div class="pro-hud p-6 rounded-3xl flex flex-col space-y-6 tabular-nums">
                 <div>
-                  <h3 class="text-slate-400 font-mono text-[10px] tracking-widest uppercase mb-4 pb-2 border-b border-slate-800">Biometric Stats</h3>
+                  <h3 class="text-slate-400 font-mono text-[10px] tracking-[0.2em] uppercase mb-4 pb-2 border-b border-slate-800/90">Biometric Stats</h3>
                   <div id="result-stats-pro" class="hidden space-y-4 font-mono text-xs">
                     <div>
-                      <div class="flex justify-between text-slate-300 mb-1"><span>AURA.MATCH</span><span id="txt-aura-pro" class="text-cyber-neon">0%</span></div>
-                      <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden border border-slate-800"><div id="bar-aura-pro" class="bg-cyber-neon h-full transition-all duration-1000 shadow-[0_0_10px_rgba(var(--color-neon),1)]" style="width: 0%"></div></div>
+                      <div class="flex justify-between text-slate-300 mb-1.5"><span>AURA.MATCH</span><span id="txt-aura-pro" class="text-cyber-neon font-bold">0%</span></div>
+                      <div class="w-full bg-slate-900/90 h-2 rounded-full overflow-hidden border border-slate-800"><div id="bar-aura-pro" class="metric-sheen bg-cyber-neon h-full transition-all duration-1000 shadow-[0_0_12px_rgba(var(--color-neon),0.9)]" style="width: 0%"></div></div>
                     </div>
                     <div>
-                      <div class="flex justify-between text-slate-300 mb-1"><span>CHARM.SYNC</span><span id="txt-charm-pro" class="text-cyber-purple">0%</span></div>
-                      <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden border border-slate-800"><div id="bar-charm-pro" class="bg-cyber-purple h-full transition-all duration-1000 shadow-[0_0_10px_rgba(168,85,247,1)]" style="width: 0%"></div></div>
+                      <div class="flex justify-between text-slate-300 mb-1.5"><span>CHARM.SYNC</span><span id="txt-charm-pro" class="text-cyber-purple font-bold">0%</span></div>
+                      <div class="w-full bg-slate-900/90 h-2 rounded-full overflow-hidden border border-slate-800"><div id="bar-charm-pro" class="metric-sheen bg-cyber-purple h-full transition-all duration-1000 shadow-[0_0_12px_rgba(168,85,247,0.9)]" style="width: 0%"></div></div>
                     </div>
                   </div>
                   <div id="pro-standby-text" class="text-slate-500 font-mono text-xs text-center py-6">
@@ -362,14 +457,14 @@
                   </div>
                 </div>
                 <div class="mt-auto space-y-3">
-                  <div class="flex items-center justify-between font-mono text-[10px] pb-2 border-b border-slate-800">
+                  <div class="flex items-center justify-between font-mono text-[10px] pb-2 border-b border-slate-800/90">
                     <div class="flex items-center gap-2"><span class="status-dot w-2 h-2 rounded-full bg-slate-600"></span><span class="status-text text-slate-400">CAM: OFFLINE</span></div>
                   </div>
                   <div class="space-y-2 relative z-40">
-                    <button class="btn-start w-full py-4 px-4 rounded-xl bg-gradient-to-r from-cyber-neon via-emerald-400 to-cyber-accent hover:opacity-90 text-slate-950 font-black font-mono text-sm tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(var(--color-neon),0.3)] active:scale-95 transition-all duration-300">
+                    <button class="btn-start w-full py-4 px-4 rounded-2xl bg-gradient-to-r from-cyber-neon via-emerald-300 to-cyber-accent hover:brightness-105 text-slate-950 font-black font-mono text-sm tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(var(--color-neon),0.28)] active:scale-[0.98] transition-all duration-300">
                       <i class="fa-solid fa-power-off"></i> <span>SCAN NOW</span>
                     </button>
-                    <button class="btn-reset hidden w-full py-4 px-4 rounded-xl border border-cyber-neon/40 text-cyber-neon font-bold font-mono text-xs tracking-wider flex items-center justify-center gap-2 hover:bg-cyber-neon/10 active:scale-95 transition-all duration-300">
+                    <button class="btn-reset hidden w-full py-4 px-4 rounded-2xl glass-hud border-cyber-neon/40 text-cyber-neon font-bold font-mono text-xs tracking-wider flex items-center justify-center gap-2 hover:bg-cyber-neon/10 active:scale-[0.98] transition-all duration-300">
                       <i class="fa-solid fa-rotate-right"></i> <span>SCAN REPEAT</span>
                     </button>
                   </div>
@@ -379,41 +474,50 @@
 
             <!-- KUSTOMISASI PRO -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div class="pro-hud p-5 rounded-2xl hover:-translate-y-1 transition-transform">
-                <label class="block text-xs font-bold text-cyber-neon mb-3 font-mono"><i class="fa-solid fa-palette"></i> SYS.COLOR</label>
-                <div class="flex items-center gap-3 bg-slate-950 p-2 rounded-xl border border-slate-800">
-                  <input type="color" id="theme-color-picker" value="#00ffcc" class="w-10 h-10 rounded-lg cursor-pointer bg-slate-900 border-0 p-0">
-                  <span class="text-sm font-bold text-slate-200 font-mono tracking-wider" id="hex-display">#00FFCC</span>
+              <div class="pro-hud p-5 rounded-3xl hover:-translate-y-1 transition-transform">
+                <label class="block text-xs font-bold text-cyber-neon mb-3 font-mono tracking-wider"><i class="fa-solid fa-palette mr-1"></i> SYS.COLOR</label>
+                <div class="flex items-center gap-3 bg-slate-950/90 p-2 rounded-2xl border border-slate-800/90">
+                  <input type="color" id="theme-color-picker" value="#00ffcc" class="w-10 h-10 rounded-xl cursor-pointer bg-slate-900 border-0 p-0">
+                  <span class="text-sm font-bold text-slate-200 font-mono tracking-wider tabular-nums" id="hex-display">#00FFCC</span>
                 </div>
               </div>
-              <div class="pro-hud p-5 rounded-2xl hover:-translate-y-1 transition-transform">
-                <label class="block text-xs font-bold text-emerald-400 mb-3 font-mono"><i class="fa-solid fa-upload"></i> OVERRIDE (SUKSES)</label>
-                <label class="flex items-center justify-center w-full py-3 px-4 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-xl cursor-pointer transition-all">
-                  <span class="text-xs font-bold text-emerald-400 font-mono flex items-center gap-2"><i class="fa-solid fa-folder-open"></i> PILIH FILE</span>
+              <div class="pro-hud p-5 rounded-3xl hover:-translate-y-1 transition-transform">
+                <label class="block text-xs font-bold text-emerald-400 mb-3 font-mono tracking-wider"><i class="fa-solid fa-upload mr-1"></i> OVERRIDE (SUKSES)</label>
+                <label class="flex items-center justify-center w-full py-3 px-4 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-2xl cursor-pointer transition-all">
+                  <span class="text-xs font-bold text-emerald-300 font-mono tracking-wider flex items-center gap-2"><i class="fa-solid fa-folder-open"></i> PILIH FILE</span>
                   <input type="file" id="upload-success" accept="image/*" multiple class="hidden">
                 </label>
               </div>
-              <div class="pro-hud p-5 rounded-2xl hover:-translate-y-1 transition-transform">
-                <label class="block text-xs font-bold text-cyber-danger mb-3 font-mono"><i class="fa-solid fa-upload"></i> OVERRIDE (GAGAL)</label>
-                <label class="flex items-center justify-center w-full py-3 px-4 bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 rounded-xl cursor-pointer transition-all">
-                  <span class="text-xs font-bold text-cyber-danger font-mono flex items-center gap-2"><i class="fa-solid fa-folder-open"></i> PILIH FILE</span>
+              <div class="pro-hud p-5 rounded-3xl hover:-translate-y-1 transition-transform">
+                <label class="block text-xs font-bold text-cyber-danger mb-3 font-mono tracking-wider"><i class="fa-solid fa-upload mr-1"></i> OVERRIDE (GAGAL)</label>
+                <label class="flex items-center justify-center w-full py-3 px-4 bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 rounded-2xl cursor-pointer transition-all">
+                  <span class="text-xs font-bold text-red-300 font-mono tracking-wider flex items-center gap-2"><i class="fa-solid fa-folder-open"></i> PILIH FILE</span>
                   <input type="file" id="upload-fail" accept="image/*" multiple class="hidden">
                 </label>
               </div>
             </div>
+
             <!-- RESET -->
-            <button onclick="hardResetSystem()" class="w-full py-4 rounded-2xl bg-red-950 border border-red-500/50 text-red-400 font-bold font-mono text-sm tracking-widest flex items-center justify-center gap-3 hover:bg-red-900 hover:text-white active:scale-[0.98] transition-all">
+            <button onclick="hardResetSystem()" class="w-full py-4 rounded-2xl glass-hud bg-red-950/55 border-red-500/45 text-red-300 font-bold font-mono text-sm tracking-widest flex items-center justify-center gap-3 hover:bg-red-900/75 hover:text-white active:scale-[0.98] transition-all">
               <i class="fa-solid fa-triangle-exclamation"></i> EMERGENCY FACTORY RESET
             </button>
           </div>
         </section>
       </main>
-      <footer class="pt-6 border-t border-slate-800/80 mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-500">
+      <footer class="pt-6 border-t border-slate-800/80 mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-500 tracking-wide">
         <p>© 2026 CEK.MUKA AI - HIGH SECURITY PROTOCOL</p>
       </footer>
     </div>
 
     <script>
+      // ================= 1. POINTER SPECULAR HIGHLIGHT (LIQUID GLASS) =================
+      document.addEventListener('pointermove', (e) => {
+        const x = ((e.clientX / window.innerWidth) * 100).toFixed(1) + '%';
+        const y = ((e.clientY / window.innerHeight) * 100).toFixed(1) + '%';
+        document.documentElement.style.setProperty('--mx', x);
+        document.documentElement.style.setProperty('--my', y);
+      }, { passive: true });
+
       // ================= ANIMASI INTRO BOOT-UP (CINEMATIC START) =================
       window.addEventListener('DOMContentLoaded', () => {
         const introScreen = document.getElementById('intro-screen');
@@ -558,14 +662,14 @@
           slotBiasa.appendChild(cameraCore);
           viewBiasa.classList.remove('hidden'); viewPro.classList.add('hidden'); viewPro.classList.remove('flex');
           kolomKiri.classList.remove('hidden', 'opacity-0'); kolomKanan.className = "lg:col-span-7 relative transition-all duration-700";
-          tabBiasa.className = "px-4 py-3 font-mono font-bold text-xs sm:text-sm text-cyber-neon border-b-2 border-cyber-neon transition-all flex items-center gap-2 hover:bg-cyber-neon/5";
-          tabPro.className = "px-4 py-3 font-mono font-bold text-xs sm:text-sm text-slate-500 hover:text-cyber-neon border-b-2 border-transparent transition-all flex items-center gap-2 hover:bg-cyber-neon/5";
+          tabBiasa.className = "px-4 py-3 font-mono font-bold text-xs sm:text-sm tracking-wider text-cyber-neon border-b-2 border-cyber-neon transition-all flex items-center gap-2 hover:bg-cyber-neon/5";
+          tabPro.className = "px-4 py-3 font-mono font-bold text-xs sm:text-sm tracking-wider text-slate-500 hover:text-cyber-neon border-b-2 border-transparent transition-all flex items-center gap-2 hover:bg-cyber-neon/5";
         } else {
           slotPro.appendChild(cameraCore);
           viewPro.classList.remove('hidden'); viewPro.classList.add('flex'); viewBiasa.classList.add('hidden');
           kolomKiri.classList.add('hidden', 'opacity-0'); kolomKanan.className = "lg:col-span-12 relative transition-all duration-700 w-full";
-          tabPro.className = "px-4 py-3 font-mono font-bold text-xs sm:text-sm text-cyber-neon border-b-2 border-cyber-neon transition-all flex items-center gap-2 hover:bg-cyber-neon/5";
-          tabBiasa.className = "px-4 py-3 font-mono font-bold text-xs sm:text-sm text-slate-500 hover:text-cyber-neon border-b-2 border-transparent transition-all flex items-center gap-2 hover:bg-cyber-neon/5";
+          tabPro.className = "px-4 py-3 font-mono font-bold text-xs sm:text-sm tracking-wider text-cyber-neon border-b-2 border-cyber-neon transition-all flex items-center gap-2 hover:bg-cyber-neon/5";
+          tabBiasa.className = "px-4 py-3 font-mono font-bold text-xs sm:text-sm tracking-wider text-slate-500 hover:text-cyber-neon border-b-2 border-transparent transition-all flex items-center gap-2 hover:bg-cyber-neon/5";
         }
       }
 
@@ -690,8 +794,8 @@
       function showStatus(msg, isError = false) {
         cameraStatus.innerHTML = msg; cameraStatus.classList.remove("hidden");
         cameraStatus.className = isError 
-          ? "absolute top-4 left-4 right-4 z-40 p-3 rounded-xl bg-red-900/95 backdrop-blur font-mono text-xs text-center border border-red-500/50 text-red-300 font-bold shadow-[0_0_20px_rgba(220,38,38,0.5)] transition-all duration-300 animate-[float_2s_ease-in-out_infinite]"
-          : "absolute top-4 left-4 right-4 z-40 p-3 rounded-xl bg-slate-900/90 backdrop-blur font-mono text-xs text-center border border-cyber-neon/40 text-cyber-neon font-bold shadow-lg transition-all duration-300";
+          ? "absolute top-4 left-4 right-4 z-40 p-3 rounded-2xl glass-hud bg-red-950/90 font-mono text-xs text-center border-red-500/50 text-red-300 font-bold shadow-[0_0_20px_rgba(220,38,38,0.4)] transition-all duration-300"
+          : "absolute top-4 left-4 right-4 z-40 p-3 rounded-2xl glass-hud font-mono text-xs text-center border-cyber-neon/40 text-cyber-neon font-bold shadow-lg transition-all duration-300";
       }
       function hideStatus() { cameraStatus.classList.add("hidden"); }
 
