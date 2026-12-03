@@ -60,7 +60,6 @@
       body {
         -webkit-user-select: none; user-select: none;
         background-color: #05080f;
-        /* Custom Precision Background: Micro-dot matrix + subtle hairline scan + edge vignette */
         background-image:
           radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.14) 1px, transparent 0),
           linear-gradient(rgba(255, 255, 255, 0.012) 50%, rgba(0, 0, 0, 0.08) 50%);
@@ -68,7 +67,6 @@
         background-attachment: fixed;
       }
 
-      /* Edge vignette & subtle cursor spotlight (no giant neon blobs) */
       .bg-instrument-layer {
         position: fixed;
         inset: 0;
@@ -79,54 +77,76 @@
           radial-gradient(ellipse at center, transparent 48%, rgba(2, 4, 10, 0.86) 100%);
       }
 
+      /* 3. Optional CRT Scanline Layer */
+      .crt-active::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        pointer-events: none;
+        background:
+          repeating-linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.025) 0px,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px,
+            transparent 3px
+          );
+        opacity: 0.65;
+      }
+
       .tabular-nums {
         font-variant-numeric: tabular-nums;
       }
 
-      /* Liquid Glass dengan Pointer Specular Highlight & Rim Light */
+      /* 1. Liquid Glass 3D Tilt & Thick Optical Refraction */
       .glass-hud {
         position: relative;
         overflow: hidden;
+        transform-style: preserve-3d;
         background:
-          radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.065), transparent 60%),
-          linear-gradient(145deg, rgba(14, 22, 40, 0.84) 0%, rgba(6, 10, 19, 0.95) 100%);
-        backdrop-filter: blur(26px) saturate(135%);
-        -webkit-backdrop-filter: blur(26px) saturate(135%);
-        border: 1px solid rgb(var(--color-neon), 0.2);
+          radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.075), transparent 60%),
+          linear-gradient(145deg, rgba(16, 26, 48, 0.84) 0%, rgba(6, 10, 19, 0.95) 100%);
+        backdrop-filter: blur(26px) saturate(140%);
+        -webkit-backdrop-filter: blur(26px) saturate(140%);
+        border: 1px solid rgb(var(--color-neon), 0.22);
         box-shadow:
-          0 16px 44px rgba(0, 0, 0, 0.58),
-          inset 0 1px 0 rgba(255, 255, 255, 0.1),
-          inset 0 -1px 0 rgb(var(--color-neon), 0.08);
-        transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+          0 18px 46px rgba(0, 0, 0, 0.6),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.14),
+          inset 0 -2px 6px rgba(0, 0, 0, 0.55),
+          inset 1px 0 0 rgb(var(--color-neon), 0.08),
+          inset -1px 0 0 rgba(168, 85, 247, 0.08);
+        transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .glass-hud:hover {
-        border-color: rgb(var(--color-neon), 0.38);
+        border-color: rgb(var(--color-neon), 0.4);
         box-shadow:
-          0 20px 50px rgba(0, 0, 0, 0.68),
-          0 0 24px rgb(var(--color-neon), 0.1),
-          inset 0 1px 0 rgba(255, 255, 255, 0.15);
+          0 22px 52px rgba(0, 0, 0, 0.7),
+          0 0 26px rgb(var(--color-neon), 0.11),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.18);
       }
 
       .pro-hud {
         position: relative;
         overflow: hidden;
+        transform-style: preserve-3d;
         background:
-          radial-gradient(420px circle at var(--mx) var(--my), rgb(var(--color-neon), 0.075), transparent 62%),
-          linear-gradient(150deg, rgba(9, 14, 28, 0.93) 0%, rgba(4, 6, 13, 0.98) 100%);
-        backdrop-filter: blur(30px) saturate(140%);
-        -webkit-backdrop-filter: blur(30px) saturate(140%);
-        border: 1px solid rgb(var(--color-neon), 0.3);
+          radial-gradient(420px circle at var(--mx) var(--my), rgb(var(--color-neon), 0.08), transparent 62%),
+          linear-gradient(150deg, rgba(10, 16, 32, 0.93) 0%, rgba(4, 6, 13, 0.98) 100%);
+        backdrop-filter: blur(30px) saturate(145%);
+        -webkit-backdrop-filter: blur(30px) saturate(145%);
+        border: 1px solid rgb(var(--color-neon), 0.32);
         box-shadow:
-          0 18px 48px rgba(0, 0, 0, 0.68),
-          0 0 32px rgb(var(--color-neon), 0.07),
-          inset 0 1px 0 rgba(255, 255, 255, 0.09),
-          inset 0 0 24px rgba(0, 0, 0, 0.85);
-        transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+          0 20px 50px rgba(0, 0, 0, 0.7),
+          0 0 34px rgb(var(--color-neon), 0.08),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.12),
+          inset 0 0 26px rgba(0, 0, 0, 0.88);
+        transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .pro-hud:hover {
-        border-color: rgb(var(--color-neon), 0.48);
+        border-color: rgb(var(--color-neon), 0.5);
       }
 
       /* Optical Glass Viewfinder Frame */
@@ -142,9 +162,17 @@
         z-index: 25;
         border-radius: inherit;
         background:
-          radial-gradient(circle at center, transparent 58%, rgba(2, 6, 23, 0.52) 100%),
-          linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 28%, transparent 72%, rgb(var(--color-neon), 0.05) 100%);
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+          radial-gradient(circle at center, transparent 58%, rgba(2, 6, 23, 0.54) 100%),
+          linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0%, transparent 28%, transparent 72%, rgb(var(--color-neon), 0.06) 100%);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+      }
+
+      /* 3. Biometric Face Target Mesh Overlay */
+      .face-mesh-grid {
+        background-image:
+          linear-gradient(to right, rgb(var(--color-neon), 0.14) 1px, transparent 1px),
+          linear-gradient(to bottom, rgb(var(--color-neon), 0.14) 1px, transparent 1px);
+        background-size: 26px 26px;
       }
 
       .metric-sheen {
@@ -170,10 +198,10 @@
       .glow-border { position: relative; }
       .glow-border::before {
         content: ''; position: absolute; inset: -1px;
-        background: linear-gradient(120deg, rgb(var(--color-neon)), rgba(255,255,255,0.12), #a855f7);
-        border-radius: inherit; z-index: -1; opacity: 0.32; transition: opacity 0.4s ease;
+        background: linear-gradient(120deg, rgb(var(--color-neon)), rgba(255,255,255,0.14), #a855f7);
+        border-radius: inherit; z-index: -1; opacity: 0.35; transition: opacity 0.4s ease;
       }
-      .glow-border:hover::before { opacity: 0.8; }
+      .glow-border:hover::before { opacity: 0.85; }
 
       .bg-grid {
         background-size: 28px 28px;
@@ -239,7 +267,7 @@
       </div>
     </div>
 
-    <!-- ================= MODAL CHEAT ================= -->
+    <!-- ================= MODAL CHEAT + 5. VOICE PITCH & RATE ================= -->
     <div id="cheat-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-xl transition-all p-4">
       <div class="pro-hud p-6 sm:p-8 rounded-3xl w-full max-w-sm border border-cyber-neon/40 shadow-[0_0_55px_rgba(var(--color-neon),0.14)] max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 tracking-widest mb-3">
@@ -250,7 +278,7 @@
           <span class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/40 flex items-center justify-center text-red-400"><i class="fa-solid fa-user-secret text-2xl"></i></span>
           <span>ADMIN OVERRIDE</span>
         </h3>
-        <p class="text-slate-400 text-[10px] font-mono text-center mb-6 tracking-wider">FORCE BIOMETRIC RESULT & VOICE</p>
+        <p class="text-slate-400 text-[10px] font-mono text-center mb-6 tracking-wider">FORCE BIOMETRIC RESULT & VOICE MOD</p>
         
         <div class="space-y-2.5 font-mono text-xs sm:text-sm">
           <button onclick="setCheat('success')" class="w-full py-3 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-900/60 hover:border-emerald-400 active:scale-[0.98] transition-all font-bold tracking-wider">
@@ -273,6 +301,24 @@
           <div>
             <label class="text-[9px] text-red-400 font-mono mb-1 block uppercase tracking-wider">Teks Gagal:</label>
             <input type="text" id="voice-fail-input" placeholder="Ancaman keamanan..." class="w-full bg-slate-950/90 border border-red-500/30 text-red-300 text-xs font-mono px-3 py-2.5 rounded-xl outline-none focus:border-red-400 transition-all">
+          </div>
+
+          <!-- 5. Voice Pitch & Rate Modulation -->
+          <div class="grid grid-cols-2 gap-3 pt-1 tabular-nums">
+            <div class="bg-slate-950/80 border border-slate-800 p-2.5 rounded-xl">
+              <div class="flex justify-between text-[9px] font-mono text-slate-400 mb-1">
+                <span>PITCH</span>
+                <span id="voice-pitch-val" class="text-cyber-neon font-bold">0.60</span>
+              </div>
+              <input type="range" id="voice-pitch-slider" min="0.2" max="1.8" step="0.05" value="0.6" class="w-full">
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 p-2.5 rounded-xl">
+              <div class="flex justify-between text-[9px] font-mono text-slate-400 mb-1">
+                <span>SPEED</span>
+                <span id="voice-rate-val" class="text-cyber-purple font-bold">1.00x</span>
+              </div>
+              <input type="range" id="voice-rate-slider" min="0.6" max="1.7" step="0.05" value="1.0" class="w-full">
+            </div>
           </div>
         </div>
 
@@ -359,6 +405,14 @@
               <div class="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-cyber-neon/50 z-20 pointer-events-none rounded-bl-md"></div>
               <div class="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-cyber-neon/50 z-20 pointer-events-none rounded-br-md"></div>
 
+              <!-- 3. Biometric Face Target Mesh Overlay -->
+              <div id="face-mesh-overlay" class="hidden face-mesh-grid absolute inset-0 z-20 pointer-events-none flex items-center justify-center">
+                <div class="w-40 h-52 sm:w-48 sm:h-60 rounded-[2.2rem] border border-cyber-neon/55 shadow-[0_0_24px_rgba(var(--color-neon),0.18)] relative flex items-center justify-center">
+                  <span class="w-2 h-2 rounded-full bg-cyber-neon/80 animate-ping"></span>
+                  <span class="absolute -top-5 font-mono text-[9px] tracking-[0.2em] text-cyber-neon/80 bg-slate-950/80 px-2 py-0.5 rounded">TARGET_LOCK</span>
+                </div>
+              </div>
+
               <video id="camera-video" class="hidden absolute w-full h-full object-contain transition-transform duration-200" autoplay playsinline muted></video>
               <canvas id="capture-canvas" class="hidden"></canvas>
               <img id="result-image" class="hidden absolute inset-0 w-full h-full object-contain z-10 transition-transform duration-200" alt="Hasil Scan">
@@ -368,6 +422,9 @@
               <div id="laser-overlay" class="hidden absolute inset-0 z-20 pointer-events-none overflow-hidden">
                 <div class="w-full h-1 bg-cyber-neon shadow-[0_0_25px_rgba(var(--color-neon),1)] absolute animate-scan-laser z-30"></div>
               </div>
+
+              <!-- 2. Live Audio Spectrum Visualizer (EQ Meter) -->
+              <canvas id="eq-visualizer" width="240" height="28" class="hidden absolute top-14 right-4 z-30 pointer-events-none rounded-lg bg-slate-950/65 border border-cyber-neon/25 px-1.5 py-1"></canvas>
 
               <div id="camera-controls" class="hidden absolute bottom-4 z-50 flex items-center justify-center gap-4 glass-hud px-5 py-2.5 rounded-full border-cyber-neon/40 shadow-lg tabular-nums">
                 <button id="btn-flip" class="text-slate-300 hover:text-cyber-neon transition-colors active:scale-90" title="Tukar Kamera"><i class="fa-solid fa-camera-rotate text-lg"></i></button>
@@ -412,6 +469,9 @@
             <div class="pt-2 space-y-3 relative z-40">
               <button class="btn-start w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-cyber-neon via-emerald-300 to-cyber-accent hover:brightness-105 text-slate-950 font-black font-mono text-sm tracking-wider flex items-center justify-center gap-2 shadow-[0_0_22px_rgba(var(--color-neon),0.28)] hover:shadow-[0_6px_28px_rgba(var(--color-neon),0.5)] active:scale-[0.98] transition-all duration-300">
                 <i class="fa-solid fa-power-off"></i> <span>START CAMERA SCAN</span>
+              </button>
+              <button onclick="exportBiometricPassport()" class="btn-export-passport hidden w-full py-3.5 px-6 rounded-2xl glass-hud border-cyber-neon/45 text-cyber-neon font-bold font-mono text-xs tracking-wider flex items-center justify-center gap-2 hover:bg-cyber-neon/10 active:scale-[0.98] transition-all duration-300">
+                <i class="fa-solid fa-id-card"></i> <span>EXPORT BIOMETRIC PASSPORT (PNG)</span>
               </button>
               <button class="btn-reset hidden w-full py-4 px-6 rounded-2xl glass-hud hover:bg-slate-800/80 text-slate-200 font-bold font-mono text-xs tracking-wider flex items-center justify-center gap-2 hover:border-cyber-neon/50 active:scale-[0.98] transition-all duration-300">
                 <i class="fa-solid fa-rotate-right text-cyber-neon"></i> <span>SCAN REPEAT / COBA LAGI</span>
@@ -466,6 +526,9 @@
                     <button class="btn-start w-full py-4 px-4 rounded-2xl bg-gradient-to-r from-cyber-neon via-emerald-300 to-cyber-accent hover:brightness-105 text-slate-950 font-black font-mono text-sm tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(var(--color-neon),0.28)] active:scale-[0.98] transition-all duration-300">
                       <i class="fa-solid fa-power-off"></i> <span>SCAN NOW</span>
                     </button>
+                    <button onclick="exportBiometricPassport()" class="btn-export-passport hidden w-full py-3.5 px-4 rounded-2xl glass-hud border-cyber-neon/45 text-cyber-neon font-bold font-mono text-xs tracking-wider flex items-center justify-center gap-2 hover:bg-cyber-neon/10 active:scale-[0.98] transition-all duration-300">
+                      <i class="fa-solid fa-id-card"></i> <span>EXPORT PASSPORT</span>
+                    </button>
                     <button class="btn-reset hidden w-full py-4 px-4 rounded-2xl glass-hud border-cyber-neon/40 text-cyber-neon font-bold font-mono text-xs tracking-wider flex items-center justify-center gap-2 hover:bg-cyber-neon/10 active:scale-[0.98] transition-all duration-300">
                       <i class="fa-solid fa-rotate-right"></i> <span>SCAN REPEAT</span>
                     </button>
@@ -477,10 +540,11 @@
             <!-- KUSTOMISASI PRO -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div class="pro-hud p-5 rounded-3xl hover:-translate-y-1 transition-transform">
-                <label class="block text-xs font-bold text-cyber-neon mb-3 font-mono tracking-wider"><i class="fa-solid fa-palette mr-1"></i> SYS.COLOR</label>
-                <div class="flex items-center gap-3 bg-slate-950/90 p-2 rounded-2xl border border-slate-800/90">
+                <label class="block text-xs font-bold text-cyber-neon mb-3 font-mono tracking-wider"><i class="fa-solid fa-palette mr-1"></i> SYS.COLOR & CRT</label>
+                <div class="flex items-center gap-2.5 bg-slate-950/90 p-2 rounded-2xl border border-slate-800/90">
                   <input type="color" id="theme-color-picker" value="#00ffcc" class="w-10 h-10 rounded-xl cursor-pointer bg-slate-900 border-0 p-0">
-                  <span class="text-sm font-bold text-slate-200 font-mono tracking-wider tabular-nums" id="hex-display">#00FFCC</span>
+                  <span class="text-xs font-bold text-slate-200 font-mono tracking-wider tabular-nums" id="hex-display">#00FFCC</span>
+                  <button type="button" id="btn-crt-toggle" onclick="toggleCRT()" class="ml-auto px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[10px] font-mono text-slate-300 hover:border-cyber-neon hover:text-cyber-neon transition-all">CRT: OFF</button>
                 </div>
               </div>
               <div class="pro-hud p-5 rounded-3xl hover:-translate-y-1 transition-transform">
@@ -512,13 +576,28 @@
     </div>
 
     <script>
-      // ================= POINTER SPECULAR HIGHLIGHT =================
+      // ================= 1. POINTER SPECULAR HIGHLIGHT + 3D TILT =================
       document.addEventListener('pointermove', (e) => {
         const x = ((e.clientX / window.innerWidth) * 100).toFixed(1) + '%';
         const y = ((e.clientY / window.innerHeight) * 100).toFixed(1) + '%';
         document.documentElement.style.setProperty('--mx', x);
         document.documentElement.style.setProperty('--my', y);
       }, { passive: true });
+
+      document.querySelectorAll('.glass-hud, .pro-hud').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          if (window.innerWidth < 768) return;
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          const rx = (-py * 3.5).toFixed(2);
+          const ry = (px * 3.5).toFixed(2);
+          card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+        });
+      });
 
       // ================= ANIMASI INTRO BOOT-UP =================
       window.addEventListener('DOMContentLoaded', () => {
@@ -585,15 +664,32 @@
       let state = "idle";
       let audioEnabled = true;
       let audioCtx = null;
+      let analyserNode = null;
+      let eqAnimFrame = null;
+      let voiceSpeaking = false;
       let alarmInterval = null;
       let cheatMode = 'random'; 
       let logoClickCount = 0;
       let logoClickTimer = null;
+      let lastAuraVal = 84;
+      let lastCharmVal = 91;
+      let lastCapturedDataUrl = null;
+      let lastOutcomeSuccess = false;
 
       let dataBerhasil = [{ id: "berhasil-1", src: "assets/berhasil.jpg", alt: "Berhasil" }];
       let dataGagal = [{ id: "gagal-1", src: "assets/gagal.jpg", alt: "Gagal" }];
 
-      // ================= LOGIKA CHEAT MENU =================
+      // ================= 3. CRT SCANLINE TOGGLE =================
+      function toggleCRT() {
+        playSFX('beep');
+        const active = document.body.classList.toggle('crt-active');
+        const btn = document.getElementById('btn-crt-toggle');
+        btn.textContent = active ? 'CRT: ON' : 'CRT: OFF';
+        btn.classList.toggle('text-cyber-neon', active);
+        btn.classList.toggle('border-cyber-neon', active);
+      }
+
+      // ================= LOGIKA CHEAT MENU + 5. PITCH & RATE =================
       const logoTrigger = document.getElementById('logo-trigger');
       const pinModal = document.getElementById('pin-modal');
       const cheatModal = document.getElementById('cheat-modal');
@@ -603,6 +699,17 @@
       
       const voiceSuccessInput = document.getElementById('voice-success-input');
       const voiceFailInput = document.getElementById('voice-fail-input');
+      const voicePitchSlider = document.getElementById('voice-pitch-slider');
+      const voiceRateSlider = document.getElementById('voice-rate-slider');
+      const voicePitchVal = document.getElementById('voice-pitch-val');
+      const voiceRateVal = document.getElementById('voice-rate-val');
+
+      voicePitchSlider.addEventListener('input', (e) => {
+        voicePitchVal.textContent = parseFloat(e.target.value).toFixed(2);
+      });
+      voiceRateSlider.addEventListener('input', (e) => {
+        voiceRateVal.textContent = parseFloat(e.target.value).toFixed(2) + 'x';
+      });
 
       logoTrigger.addEventListener('click', () => {
         logoClickCount++;
@@ -640,12 +747,76 @@
       }
       function closeCheatModal() { playSFX('beep'); cheatModal.classList.add('hidden'); }
 
-      // ================= FUNGSI SUARA & TTS =================
+      // ================= 2. LIVE AUDIO EQ SPECTRUM VISUALIZER =================
+      const eqCanvas = document.getElementById('eq-visualizer');
+      const eqCtx = eqCanvas.getContext('2d');
+
+      function startEQVisualizer() {
+        eqCanvas.classList.remove('hidden');
+        if (eqAnimFrame) cancelAnimationFrame(eqAnimFrame);
+
+        const bars = 24;
+        const dataArr = analyserNode ? new Uint8Array(analyserNode.frequencyBinCount) : null;
+
+        function drawEQ() {
+          eqCtx.clearRect(0, 0, eqCanvas.width, eqCanvas.height);
+          if (analyserNode && dataArr) {
+            analyserNode.getByteFrequencyData(dataArr);
+          }
+
+          const neonRgb = getComputedStyle(document.documentElement).getPropertyValue('--color-neon').trim() || '0 255 204';
+          const barW = (eqCanvas.width - 12) / bars;
+
+          for (let i = 0; i < bars; i++) {
+            let amp = 0.08;
+            if (analyserNode && dataArr) {
+              const idx = Math.floor((i / bars) * Math.min(dataArr.length, 64));
+              amp = Math.max(amp, dataArr[idx] / 255);
+            }
+            if (voiceSpeaking) {
+              const wave = Math.abs(Math.sin(performance.now() * 0.012 + i * 0.55)) * 0.85;
+              amp = Math.max(amp, wave);
+            }
+            const h = Math.max(3, amp * (eqCanvas.height - 6));
+            const x = 6 + i * barW;
+            const y = (eqCanvas.height - h) / 2;
+
+            eqCtx.fillStyle = `rgb(${neonRgb} / ${Math.min(1, 0.35 + amp * 0.65)})`;
+            eqCtx.fillRect(x, y, Math.max(2, barW - 2.5), h);
+          }
+
+          eqAnimFrame = requestAnimationFrame(drawEQ);
+        }
+        drawEQ();
+      }
+
+      function stopEQVisualizer() {
+        eqCanvas.classList.add('hidden');
+        if (eqAnimFrame) {
+          cancelAnimationFrame(eqAnimFrame);
+          eqAnimFrame = null;
+        }
+        eqCtx.clearRect(0, 0, eqCanvas.width, eqCanvas.height);
+      }
+
+      // ================= FUNGSI SUARA & TTS (5. PITCH & RATE) =================
       function speakVoice(text) {
         if (!audioEnabled) return;
         window.speechSynthesis.cancel(); 
         const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'id-ID'; utterance.rate = 1.0; utterance.pitch = 0.6;
+        utterance.lang = 'id-ID';
+        utterance.pitch = parseFloat(voicePitchSlider.value) || 0.6;
+        utterance.rate = parseFloat(voiceRateSlider.value) || 1.0;
+
+        utterance.onstart = () => {
+          voiceSpeaking = true;
+          startEQVisualizer();
+        };
+        utterance.onend = utterance.onerror = () => {
+          voiceSpeaking = false;
+          if (!analyserNode) stopEQVisualizer();
+        };
+
         window.speechSynthesis.speak(utterance);
       }
 
@@ -654,7 +825,11 @@
         document.getElementById('sound-text').innerText = audioEnabled ? 'SFX & VOICE: ON' : 'SFX & VOICE: OFF';
         document.getElementById('sound-icon').className = audioEnabled ? 'fa-solid fa-volume-high text-cyber-neon' : 'fa-solid fa-volume-xmark text-slate-500';
         if (audioEnabled) speakVoice("Sistem audio aktif.");
-        else window.speechSynthesis.cancel();
+        else {
+          voiceSpeaking = false;
+          window.speechSynthesis.cancel();
+          stopEQVisualizer();
+        }
       }
 
       // ================= LOGIKA TAB =================
@@ -682,11 +857,13 @@
       const cameraStatus = document.querySelector("#camera-status");
       const resultImage = document.querySelector("#result-image");
       const laserOverlay = document.querySelector("#laser-overlay");
+      const faceMeshOverlay = document.getElementById("face-mesh-overlay");
       const fakeTerminalLog = document.getElementById("fake-terminal-log"); 
       const intruderLockdown = document.getElementById("intruder-lockdown"); 
 
       const mainButtons = document.querySelectorAll(".btn-start");
       const resetButtons = document.querySelectorAll(".btn-reset");
+      const exportButtons = document.querySelectorAll(".btn-export-passport");
       const dots = document.querySelectorAll(".status-dot");
       const texts = document.querySelectorAll(".status-text");
       
@@ -725,14 +902,20 @@
         });
       }
       function setResetButtonsState(stateName) { resetButtons.forEach(btn => { if (stateName === "hidden") btn.classList.add("hidden"); else if (stateName === "show") btn.classList.remove("hidden"); }); }
+      function setExportButtonsState(stateName) { exportButtons.forEach(btn => { if (stateName === "hidden") btn.classList.add("hidden"); else if (stateName === "show") btn.classList.remove("hidden"); }); }
 
       function hardResetSystem() {
         playSFX('scan'); speakVoice("Sistem di reset ke pengaturan pabrik.");
         document.documentElement.style.setProperty('--color-neon', hexToRgb('#00ffcc'));
         document.getElementById('theme-color-picker').value = '#00ffcc'; document.getElementById('hex-display').textContent = '#00FFCC';
+        document.body.classList.remove('crt-active');
+        const crtBtn = document.getElementById('btn-crt-toggle');
+        crtBtn.textContent = 'CRT: OFF'; crtBtn.classList.remove('text-cyber-neon', 'border-cyber-neon');
         dataBerhasil = [{ id: "berhasil-1", src: "assets/berhasil.jpg", alt: "Berhasil" }];
         dataGagal = [{ id: "gagal-1", src: "assets/gagal.jpg", alt: "Gagal" }];
         voiceSuccessInput.value = ''; voiceFailInput.value = ''; 
+        voicePitchSlider.value = 0.6; voicePitchVal.textContent = '0.60';
+        voiceRateSlider.value = 1.0; voiceRateVal.textContent = '1.00x';
         zoomLevel = 1.0; zoomSlider.value = 1.0; zoomValText.textContent = "1.0x";
         currentFacingMode = "user"; cheatMode = "random"; 
         cheatStatusText.innerHTML = "STATUS: <span class='text-slate-400'>NORMAL (RANDOM)</span>";
@@ -756,14 +939,23 @@
         }
       });
 
-      // ================= SYNTH AUDIO ENGINE =================
+      // ================= SYNTH AUDIO ENGINE + ANALYSER =================
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          analyserNode = audioCtx.createAnalyser();
+          analyserNode.fftSize = 128;
+          analyserNode.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
       function playSFX(type) {
         if (!audioEnabled) return;
         try {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
+          ensureAudioContext();
           const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.connect(gain); gain.connect(analyserNode || audioCtx.destination);
           const now = audioCtx.currentTime;
 
           if (type === 'beep') {
@@ -816,6 +1008,8 @@
           video.srcObject = cameraStream; await video.play();
           updateVideoTransform(); 
           video.classList.remove("hidden"); cameraEmpty.classList.add("hidden");
+          faceMeshOverlay.classList.remove("hidden");
+          startEQVisualizer();
           document.getElementById("camera-controls").classList.remove("hidden"); updateUIStatus(true);
           setButtonsState("show", '<i class="fa-solid fa-expand"></i><span>CAPTURE SCAN</span>'); state = "ready";
         } catch (error) {
@@ -833,7 +1027,8 @@
 
         canvas.width = video.videoWidth; canvas.height = video.videoHeight;
         const ctx = canvas.getContext("2d"); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-        resultImage.src = canvas.toDataURL('image/jpeg'); updateVideoTransform(); resultImage.classList.remove("hidden");
+        lastCapturedDataUrl = canvas.toDataURL('image/jpeg');
+        resultImage.src = lastCapturedDataUrl; updateVideoTransform(); resultImage.classList.remove("hidden");
         
         stopCamera();
         laserOverlay.classList.remove("hidden");
@@ -850,6 +1045,7 @@
 
         window.setTimeout(() => {
           laserOverlay.classList.add("hidden");
+          faceMeshOverlay.classList.add("hidden");
           fakeTerminalLog.classList.add("hidden");
           
           let isSuccess;
@@ -863,8 +1059,9 @@
           const chosen = isSuccess ? randomSukses : randomGagal;
 
           resultImage.src = chosen.src; resultImage.alt = chosen.alt;
+          lastOutcomeSuccess = !chosen.id.includes("gagal");
 
-          if (chosen.id.includes("gagal")) {
+          if (!lastOutcomeSuccess) {
             let customFailVoice = voiceFailInput.value.trim();
             speakVoice(customFailVoice !== "" ? customFailVoice : "Ancaman keamanan siber terdeteksi. Mengunci perangkat secara paksa.");
             
@@ -881,6 +1078,8 @@
           } else {
             playSFX('success');
             const auraVal = Math.floor(Math.random() * 40 + 60); const charmVal = Math.floor(Math.random() * 30 + 70);
+            lastAuraVal = auraVal;
+            lastCharmVal = charmVal;
             
             let customSuccessVoice = voiceSuccessInput.value.trim();
             speakVoice(customSuccessVoice !== "" ? customSuccessVoice : `Akses otorisasi diterima. Keamanan level ${charmVal} persen.`);
@@ -895,8 +1094,96 @@
             }, 20);
           }
 
-          setButtonsState("hidden"); setResetButtonsState("show"); state = "result";
+          setButtonsState("hidden");
+          setExportButtonsState("show");
+          setResetButtonsState("show");
+          state = "result";
         }, 2500);
+      }
+
+      // ================= 4. BIOMETRIC PASSPORT PNG EXPORT =================
+      function exportBiometricPassport() {
+        playSFX('beep');
+        const cardCanvas = document.createElement('canvas');
+        cardCanvas.width = 760;
+        cardCanvas.height = 440;
+        const c = cardCanvas.getContext('2d');
+        const neonRgb = getComputedStyle(document.documentElement).getPropertyValue('--color-neon').trim() || '0 255 204';
+        const neonColor = `rgb(${neonRgb})`;
+
+        const bgGrad = c.createLinearGradient(0, 0, 760, 440);
+        bgGrad.addColorStop(0, '#070c18');
+        bgGrad.addColorStop(1, '#03050a');
+        c.fillStyle = bgGrad;
+        c.fillRect(0, 0, 760, 440);
+
+        c.strokeStyle = neonColor;
+        c.lineWidth = 2;
+        c.strokeRect(14, 14, 732, 412);
+
+        c.fillStyle = neonColor;
+        c.font = 'bold 20px "JetBrains Mono", monospace';
+        c.fillText('CEK.MUKA // BIOMETRIC IDENTITY BADGE', 36, 52);
+
+        c.fillStyle = '#94a3b8';
+        c.font = '12px "JetBrains Mono", monospace';
+        c.fillText(`TIMESTAMP : ${new Date().toLocaleString('id-ID')}`, 36, 78);
+        c.fillText(`STATUS    : ${lastOutcomeSuccess ? 'AUTHORIZED VERIFIED' : 'LOCKDOWN RECORD'}`, 36, 98);
+
+        c.fillStyle = '#0f172a';
+        c.fillRect(36, 122, 210, 240);
+        c.strokeStyle = 'rgba(255,255,255,0.2)';
+        c.strokeRect(36, 122, 210, 240);
+
+        const drawMetricsAndSave = () => {
+          c.fillStyle = '#e2e8f0';
+          c.font = 'bold 15px "JetBrains Mono", monospace';
+          c.fillText('TELEMETRY METRICS', 278, 142);
+
+          const auraShow = lastOutcomeSuccess ? lastAuraVal : 12;
+          const charmShow = lastOutcomeSuccess ? lastCharmVal : 8;
+
+          c.fillStyle = '#94a3b8';
+          c.font = '13px "JetBrains Mono", monospace';
+          c.fillText(`AURA VIBES : ${auraShow}%`, 278, 182);
+          c.fillStyle = '#1e293b';
+          c.fillRect(278, 194, 420, 12);
+          c.fillStyle = neonColor;
+          c.fillRect(278, 194, (420 * auraShow) / 100, 12);
+
+          c.fillStyle = '#94a3b8';
+          c.fillText(`KEMIRIPAN  : ${charmShow}%`, 278, 242);
+          c.fillStyle = '#1e293b';
+          c.fillRect(278, 254, 420, 12);
+          c.fillStyle = '#a855f7';
+          c.fillRect(278, 254, (420 * charmShow) / 100, 12);
+
+          c.fillStyle = '#64748b';
+          c.font = '11px "JetBrains Mono", monospace';
+          c.fillText(`SERIAL ID : CM-${Date.now().toString(36).toUpperCase()}`, 278, 314);
+
+          for (let i = 0; i < 42; i++) {
+            c.fillStyle = i % 2 === 0 ? '#e2e8f0' : '#475569';
+            c.fillRect(278 + i * 10, 334, (i % 3) + 2, 28);
+          }
+
+          const link = document.createElement('a');
+          link.download = `cek-muka-passport-${Date.now()}.png`;
+          link.href = cardCanvas.toDataURL('image/png');
+          link.click();
+        };
+
+        if (lastCapturedDataUrl) {
+          const snapImg = new Image();
+          snapImg.onload = () => {
+            c.drawImage(snapImg, 38, 124, 206, 236);
+            drawMetricsAndSave();
+          };
+          snapImg.onerror = drawMetricsAndSave;
+          snapImg.src = lastCapturedDataUrl;
+        } else {
+          drawMetricsAndSave();
+        }
       }
 
       function rebootSystem() {
@@ -905,7 +1192,10 @@
       }
 
       function reset() {
-        playSFX('beep'); stopCamera();
+        playSFX('beep'); stopCamera(); stopEQVisualizer();
+        voiceSpeaking = false;
+        window.speechSynthesis.cancel();
+        faceMeshOverlay.classList.add("hidden");
         resultImage.removeAttribute("src"); resultImage.classList.add("hidden");
         laserOverlay.classList.add("hidden"); cameraEmpty.classList.remove("hidden"); fakeTerminalLog.classList.add("hidden");
         
@@ -914,7 +1204,11 @@
         txtAuraPro.textContent = "0%"; txtCharmPro.textContent = "0%";
         standbyPro.classList.remove("hidden"); standbyPro.innerHTML = '<i class="fa-solid fa-satellite-dish text-2xl mb-2 opacity-50"></i><br>Menunggu Data...';
         
-        hideStatus(); setResetButtonsState("hidden"); setButtonsState("show", '<i class="fa-solid fa-power-off"></i> <span>START SCAN</span>'); state = "idle";
+        hideStatus();
+        setExportButtonsState("hidden");
+        setResetButtonsState("hidden");
+        setButtonsState("show", '<i class="fa-solid fa-power-off"></i> <span>START SCAN</span>');
+        state = "idle";
       }
 
       mainButtons.forEach(btn => { btn.addEventListener("click", () => { if (state === "ready") captureAndVerify(); else if (state === "idle") startCamera(); }); });
