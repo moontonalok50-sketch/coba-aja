@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#030712">
+    <meta name="theme-color" content="#05080f">
     <title>cek.muka — secure protocol</title>
 
     <!-- Google Fonts & CDN Icon/Tailwind -->
@@ -31,20 +31,15 @@
               mono: ['JetBrains Mono', 'monospace'],
             },
             colors: {
-              cyber: { bg: '#030712', neon: 'rgb(var(--color-neon) / <alpha-value>)', purple: '#a855f7', accent: '#ccff00', danger: '#ff003c' }
+              cyber: { bg: '#05080f', neon: 'rgb(var(--color-neon) / <alpha-value>)', purple: '#a855f7', accent: '#ccff00', danger: '#ff003c' }
             },
             animation: {
               'spin-slow': 'spin 12s linear infinite',
-              'pulse-glow': 'pulseGlow 2.4s ease-in-out infinite',
               'scan-laser': 'scanLaser 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
               'glitch-red': 'glitchRed 0.3s ease-in-out infinite alternate',
               'fade-in': 'fadeIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards',
             },
             keyframes: {
-              pulseGlow: {
-                '0%, 100%': { opacity: '0.35', filter: 'drop-shadow(0 0 15px rgba(var(--color-neon),0.35))' },
-                '50%': { opacity: '0.85', filter: 'drop-shadow(0 0 28px rgba(var(--color-neon),0.75))' },
-              },
               scanLaser: { '0%': { top: '-5%' }, '50%': { top: '100%' }, '100%': { top: '-5%' } },
               glitchRed: {
                 '0%': { backgroundColor: 'rgba(255, 0, 60, 0.18)', transform: 'translate(2px, 1px)' },
@@ -64,32 +59,42 @@
     <style>
       body {
         -webkit-user-select: none; user-select: none;
-        background-color: #030712;
+        background-color: #05080f;
+        /* Custom Precision Background: Micro-dot matrix + subtle hairline scan + edge vignette */
         background-image:
-          radial-gradient(650px circle at var(--mx) var(--my), rgb(var(--color-neon), 0.11), transparent 45%),
-          radial-gradient(circle at 12% 18%, rgb(var(--color-neon), 0.06) 0%, transparent 42%),
-          radial-gradient(circle at 88% 82%, rgba(168, 85, 247, 0.07) 0%, transparent 45%),
-          linear-gradient(rgba(255,255,255,0.012) 50%, rgba(0,0,0,0.06) 50%);
-        background-size: 100% 100%, 100% 100%, 100% 100%, 100% 4px;
+          radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.14) 1px, transparent 0),
+          linear-gradient(rgba(255, 255, 255, 0.012) 50%, rgba(0, 0, 0, 0.08) 50%);
+        background-size: 24px 24px, 100% 3px;
         background-attachment: fixed;
+      }
+
+      /* Edge vignette & subtle cursor spotlight (no giant neon blobs) */
+      .bg-instrument-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(360px circle at var(--mx) var(--my), rgb(var(--color-neon), 0.055), transparent 70%),
+          radial-gradient(ellipse at center, transparent 48%, rgba(2, 4, 10, 0.86) 100%);
       }
 
       .tabular-nums {
         font-variant-numeric: tabular-nums;
       }
 
-      /* 1 & 4. Liquid Glass dengan Pointer Specular Highlight & Rim Light */
+      /* Liquid Glass dengan Pointer Specular Highlight & Rim Light */
       .glass-hud {
         position: relative;
         overflow: hidden;
         background:
-          radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.07), transparent 60%),
-          linear-gradient(145deg, rgba(15, 25, 48, 0.82) 0%, rgba(6, 11, 22, 0.94) 100%);
-        backdrop-filter: blur(26px) saturate(140%);
-        -webkit-backdrop-filter: blur(26px) saturate(140%);
+          radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.065), transparent 60%),
+          linear-gradient(145deg, rgba(14, 22, 40, 0.84) 0%, rgba(6, 10, 19, 0.95) 100%);
+        backdrop-filter: blur(26px) saturate(135%);
+        -webkit-backdrop-filter: blur(26px) saturate(135%);
         border: 1px solid rgb(var(--color-neon), 0.2);
         box-shadow:
-          0 16px 44px rgba(0, 0, 0, 0.55),
+          0 16px 44px rgba(0, 0, 0, 0.58),
           inset 0 1px 0 rgba(255, 255, 255, 0.1),
           inset 0 -1px 0 rgb(var(--color-neon), 0.08);
         transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -98,33 +103,33 @@
       .glass-hud:hover {
         border-color: rgb(var(--color-neon), 0.38);
         box-shadow:
-          0 20px 50px rgba(0, 0, 0, 0.65),
-          0 0 28px rgb(var(--color-neon), 0.12),
-          inset 0 1px 0 rgba(255, 255, 255, 0.16);
+          0 20px 50px rgba(0, 0, 0, 0.68),
+          0 0 24px rgb(var(--color-neon), 0.1),
+          inset 0 1px 0 rgba(255, 255, 255, 0.15);
       }
 
       .pro-hud {
         position: relative;
         overflow: hidden;
         background:
-          radial-gradient(480px circle at var(--mx) var(--my), rgb(var(--color-neon), 0.09), transparent 62%),
-          linear-gradient(150deg, rgba(9, 14, 29, 0.92) 0%, rgba(3, 5, 13, 0.98) 100%);
-        backdrop-filter: blur(30px) saturate(145%);
-        -webkit-backdrop-filter: blur(30px) saturate(145%);
-        border: 1px solid rgb(var(--color-neon), 0.32);
+          radial-gradient(420px circle at var(--mx) var(--my), rgb(var(--color-neon), 0.075), transparent 62%),
+          linear-gradient(150deg, rgba(9, 14, 28, 0.93) 0%, rgba(4, 6, 13, 0.98) 100%);
+        backdrop-filter: blur(30px) saturate(140%);
+        -webkit-backdrop-filter: blur(30px) saturate(140%);
+        border: 1px solid rgb(var(--color-neon), 0.3);
         box-shadow:
-          0 18px 48px rgba(0, 0, 0, 0.65),
-          0 0 36px rgb(var(--color-neon), 0.08),
+          0 18px 48px rgba(0, 0, 0, 0.68),
+          0 0 32px rgb(var(--color-neon), 0.07),
           inset 0 1px 0 rgba(255, 255, 255, 0.09),
           inset 0 0 24px rgba(0, 0, 0, 0.85);
         transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .pro-hud:hover {
-        border-color: rgb(var(--color-neon), 0.5);
+        border-color: rgb(var(--color-neon), 0.48);
       }
 
-      /* 3. Optical Glass Viewfinder Frame */
+      /* Optical Glass Viewfinder Frame */
       .optical-lens {
         position: relative;
       }
@@ -138,7 +143,7 @@
         border-radius: inherit;
         background:
           radial-gradient(circle at center, transparent 58%, rgba(2, 6, 23, 0.52) 100%),
-          linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0%, transparent 28%, transparent 72%, rgb(var(--color-neon), 0.06) 100%);
+          linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 28%, transparent 72%, rgb(var(--color-neon), 0.05) 100%);
         box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
       }
 
@@ -165,16 +170,15 @@
       .glow-border { position: relative; }
       .glow-border::before {
         content: ''; position: absolute; inset: -1px;
-        background: linear-gradient(120deg, rgb(var(--color-neon)), rgba(255,255,255,0.14), #a855f7);
-        border-radius: inherit; z-index: -1; opacity: 0.35; transition: opacity 0.4s ease;
+        background: linear-gradient(120deg, rgb(var(--color-neon)), rgba(255,255,255,0.12), #a855f7);
+        border-radius: inherit; z-index: -1; opacity: 0.32; transition: opacity 0.4s ease;
       }
-      .glow-border:hover::before { opacity: 0.85; }
+      .glow-border:hover::before { opacity: 0.8; }
 
       .bg-grid {
-        background-size: 32px 32px;
-        background-image: 
-          linear-gradient(to right, rgba(var(--color-neon), 0.07) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(var(--color-neon), 0.07) 1px, transparent 1px);
+        background-size: 28px 28px;
+        background-image:
+          radial-gradient(circle at 1px 1px, rgb(var(--color-neon), 0.16) 1px, transparent 0);
       }
 
       input[type=range] {
@@ -189,7 +193,7 @@
   <body class="text-slate-100 min-h-screen flex flex-col justify-between font-sans antialiased overflow-x-hidden opacity-0 transition-opacity duration-700" id="main-body">
 
     <!-- ================= CINEMATIC INTRO BOOT ANIMATION ================= -->
-    <div id="intro-screen" class="fixed inset-0 z-[9999] bg-[#030712] flex flex-col items-center justify-center font-mono p-6 transition-opacity duration-700">
+    <div id="intro-screen" class="fixed inset-0 z-[9999] bg-[#05080f] flex flex-col items-center justify-center font-mono p-6 transition-opacity duration-700">
       <div class="w-full max-w-md space-y-4">
         <div class="flex items-center justify-between text-xs text-cyber-neon tracking-widest border-b border-cyber-neon/30 pb-2 tabular-nums">
           <span>[SYSTEM_BOOT_SEQUENCE]</span>
@@ -217,7 +221,7 @@
       </div>
     </div>
 
-    <!-- ================= MODAL INPUT PIN (4. UNIFIED LIQUID GLASS) ================= -->
+    <!-- ================= MODAL INPUT PIN ================= -->
     <div id="pin-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-xl transition-all p-4">
       <div class="pro-hud p-7 sm:p-8 rounded-3xl w-full max-w-sm border border-cyber-neon/45 shadow-[0_0_50px_rgba(var(--color-neon),0.16)]">
         <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 tracking-widest mb-3">
@@ -235,7 +239,7 @@
       </div>
     </div>
 
-    <!-- ================= MODAL CHEAT (4. UNIFIED LIQUID GLASS) ================= -->
+    <!-- ================= MODAL CHEAT ================= -->
     <div id="cheat-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-xl transition-all p-4">
       <div class="pro-hud p-6 sm:p-8 rounded-3xl w-full max-w-sm border border-cyber-neon/40 shadow-[0_0_55px_rgba(var(--color-neon),0.14)] max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 tracking-widest mb-3">
@@ -281,13 +285,12 @@
       </div>
     </div>
 
-    <!-- Ambient Background Lighting -->
-    <div class="fixed top-12 left-1/4 w-[32rem] h-[32rem] bg-cyber-neon/10 rounded-full blur-[140px] pointer-events-none animate-pulse-glow"></div>
-    <div class="fixed bottom-10 right-1/4 w-[32rem] h-[32rem] bg-cyber-purple/10 rounded-full blur-[140px] pointer-events-none animate-pulse-glow" style="animation-delay: 1.2s;"></div>
+    <!-- Subtle Instrument Background Layer -->
+    <div class="bg-instrument-layer"></div>
 
     <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-grow flex flex-col relative z-10 animate-fade-in">
       
-      <!-- HEADER (2. SHARP TYPOGRAPHY & HUD HIERARCHY) -->
+      <!-- HEADER -->
       <header class="flex items-center justify-between pb-5 border-b border-slate-800/80 mb-6">
         <div class="flex items-center gap-3.5">
           <div class="relative w-11 h-11 rounded-2xl glass-hud border-cyber-neon/40 flex items-center justify-center text-cyber-neon shadow-[0_0_18px_rgba(var(--color-neon),0.22)] hover:scale-105 transition-all duration-300">
@@ -319,7 +322,7 @@
       <!-- KONTEN UTAMA -->
       <main class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start transition-all duration-700">
         
-        <!-- KOLOM KIRI (2. TYPOGRAPHY & TABULAR METRICS) -->
+        <!-- KOLOM KIRI -->
         <section id="kolom-kiri" class="lg:col-span-5 space-y-6 sticky top-8 transition-all duration-500 opacity-100 block">
           <div id="ai-status-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-hud border-cyber-neon/35 text-emerald-300 text-[11px] font-mono tracking-wider">
             <span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-pulse"></span>
@@ -348,10 +351,9 @@
         <!-- KOLOM KANAN -->
         <section id="kolom-kanan" class="lg:col-span-7 relative transition-all duration-700">
           
-          <!-- INTI KAMERA (3. OPTICAL GLASS VIEWFINDER) -->
+          <!-- INTI KAMERA -->
           <div id="camera-core-wrapper" class="hidden">
             <div id="camera-core" class="optical-lens absolute inset-0 w-full h-full bg-slate-950 flex flex-col items-center justify-center overflow-hidden rounded-3xl shadow-[inset_0_0_55px_rgba(0,0,0,0.85)] border border-slate-800/90">
-              <!-- Minimalist Optical Corner Reticles -->
               <div class="absolute top-3 left-3 w-4 h-4 border-t border-l border-cyber-neon/50 z-20 pointer-events-none rounded-tl-md"></div>
               <div class="absolute top-3 right-3 w-4 h-4 border-t border-r border-cyber-neon/50 z-20 pointer-events-none rounded-tr-md"></div>
               <div class="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-cyber-neon/50 z-20 pointer-events-none rounded-bl-md"></div>
@@ -510,7 +512,7 @@
     </div>
 
     <script>
-      // ================= 1. POINTER SPECULAR HIGHLIGHT (LIQUID GLASS) =================
+      // ================= POINTER SPECULAR HIGHLIGHT =================
       document.addEventListener('pointermove', (e) => {
         const x = ((e.clientX / window.innerWidth) * 100).toFixed(1) + '%';
         const y = ((e.clientY / window.innerHeight) * 100).toFixed(1) + '%';
@@ -518,7 +520,7 @@
         document.documentElement.style.setProperty('--my', y);
       }, { passive: true });
 
-      // ================= ANIMASI INTRO BOOT-UP (CINEMATIC START) =================
+      // ================= ANIMASI INTRO BOOT-UP =================
       window.addEventListener('DOMContentLoaded', () => {
         const introScreen = document.getElementById('intro-screen');
         const mainBody = document.getElementById('main-body');
@@ -557,7 +559,7 @@
         }, 80);
       });
 
-      // ================= KEAMANAN CYBERSECURITY (ANTI-KEPO) =================
+      // ================= KEAMANAN CYBERSECURITY =================
       document.addEventListener('contextmenu', event => event.preventDefault());
       document.addEventListener('keydown', event => {
         if (event.keyCode === 123) { event.preventDefault(); return false; } 
@@ -591,7 +593,7 @@
       let dataBerhasil = [{ id: "berhasil-1", src: "assets/berhasil.jpg", alt: "Berhasil" }];
       let dataGagal = [{ id: "gagal-1", src: "assets/gagal.jpg", alt: "Gagal" }];
 
-      // ================= LOGIKA CHEAT MENU DENGAN PIN & VOICE CUSTOM =================
+      // ================= LOGIKA CHEAT MENU =================
       const logoTrigger = document.getElementById('logo-trigger');
       const pinModal = document.getElementById('pin-modal');
       const cheatModal = document.getElementById('cheat-modal');
